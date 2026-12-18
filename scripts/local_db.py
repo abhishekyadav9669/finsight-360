@@ -50,6 +50,9 @@ def replica(folder=STATE, port=27957):
     folder = folder.resolve()
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
     with socket.socket() as check:
+        if port and os.name == "posix":
+            # An exited mongod can leave connections in TIME_WAIT during restart.
+            check.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         check.bind(("127.0.0.1", port))
         port = check.getsockname()[1]
     secret = folder / "private.json"
