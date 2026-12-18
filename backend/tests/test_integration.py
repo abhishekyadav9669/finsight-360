@@ -1731,6 +1731,17 @@ def test_streaming_cleaning_recipe(env):
         == 1
     )
     endpoint = URL + "/recipes/" + plan["recipe"]
+    report = user.get(endpoint + "/quarantine.csv").raise_for_status()
+    assert list(csv.DictReader(io.StringIO(report.text))) == [
+        {"record": "2", "rule": "invalid_date"},
+        {"record": "2", "rule": "invalid_amount"},
+    ]
+    original_report = user.get(
+        URL + "/recipes/" + strict["recipe"] + "/quarantine.csv"
+    ).raise_for_status()
+    assert {
+        row["record"] for row in csv.DictReader(io.StringIO(original_report.text))
+    } == {"1", "2"}
     user.post(endpoint + "/approve").raise_for_status()
     user.post(endpoint + "/publish").raise_for_status()
     saved = env[1].finsight_analytics.records.find_one({"version": plan["recipe"]})
@@ -1742,3 +1753,29 @@ def test_streaming_cleaning_recipe(env):
     assert (
         app.state.storage / (hashlib.sha256(raw).hexdigest() + ".csv")
     ).read_bytes() == raw
+
+
+def test_quarantine_download_full_review_and_owner(env):
+    user = sign(env)
+    raw = "external_id,customer_id,date,amount,source,event_key\n" + "".join(
+        f"q{i},C0,2026-01-01,-1,,qe{i}\n" for i in range(125)
+    )
+    job = (
+        user.post(URL + "/datasets/import", files={"file": ("invalid.csv", raw)})
+        .raise_for_status()
+        .json()["data"]
+    )
+    assert work_once(env[1], app.state.storage)
+    plan = (
+        user.post(URL + "/versions/" + job["version"] + "/recipes")
+        .raise_for_status()
+        .json()["data"]
+    )
+    assert len(plan["issues"]) == 100
+    path = URL + "/recipes/" + plan["recipe"] + "/quarantine.csv"
+    assert sign(env, "admin").get(path).status_code == 404
+    assert sign(env, "marketing").get(path).status_code == 403
+    report = user.get(path).raise_for_status()
+    assert list(csv.DictReader(io.StringIO(report.text))) == [
+        {"record": str(i), "rule": "negative"} for i in range(1, 126)
+    ]

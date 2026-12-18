@@ -55,6 +55,12 @@ test("T34 analyst publishes a reviewed file and downloads its monthly totals", a
   await expect(
     page.getByRole("heading", { name: /14 accepted.*6 quarantined/ }),
   ).toBeVisible();
+  const quarantineDownload = page.waitForEvent("download");
+  await page.getByRole("link", { name: /Download quarantined record numbers/ }).click();
+  const quarantine = readFileSync(await (await quarantineDownload).path(), "utf8");
+  expect(quarantine).toContain("record,rule");
+  expect(quarantine).toContain("broken_ref");
+  expect(quarantine).not.toContain("missing_optional");
   await click("Approve & publish");
   await expect(page.getByText(/Published reviewed transactions/)).toBeVisible({
     timeout: 15000,

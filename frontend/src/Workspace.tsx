@@ -242,6 +242,14 @@ function Intake({ user }: { user: User }) {
               {rule.replaceAll("_", " ")} · {total} rows
             </p>
           ))}
+          {plan.profile.quarantined > 0 && (
+            <p>
+              <a href={"/api/v1/recipes/" + plan.recipe + "/quarantine.csv"}>
+                Download quarantined record numbers and reasons (CSV)
+              </a>
+              {" "}Correct the listed records in a copy of your source, then upload it for a new review. Record 1 is the first data row.
+            </p>
+          )}
           {plan.issues.length === 100 && (
             <p>Showing the first 100 issues from this preview.</p>
           )}

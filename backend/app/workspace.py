@@ -1,13 +1,15 @@
 """Authenticated, local-only routes for demo finance and data review."""
 
 import hashlib
+from tempfile import TemporaryFile
 import secrets
 from datetime import timedelta
 from functools import lru_cache
 
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
-from fastapi.responses import FileResponse
+from starlette.background import BackgroundTask
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi import (
     Form,
     APIRouter,
@@ -349,6 +351,52 @@ def resolve_recipe(db, tag, email):
     if not recipe:
         raise HTTPException(404, "Recipe unavailable")
     return recipe, owned(db, recipe["version"], email)
+
+
+@router.get("/recipes/{tag}/quarantine.csv")
+def quarantine_report(
+    tag: str, request: Request, c=Depends(client), email=Depends(analyst)
+):
+    recipe, version = resolve_recipe(c.finsight_app, tag, email)
+    rules = recipe["rules"]
+    report = TemporaryFile(mode="w+b")
+    try:
+        report.write(b"record,rule\r\n")
+
+        class CriticalIssues:
+            def writerow(self, issue):
+                record, rule, severity = issue
+                if severity == "critical":
+                    report.write(f"{record},{rule}\r\n".encode("ascii"))
+
+        profile, _ = etl.scan(
+            c,
+            request.app.state.storage,
+            version,
+            rules["standardize"],
+            day_first=rules.get("day_first", False),
+            grouped=rules.get("grouped", False),
+            issue_writer=CriticalIssues(),
+        )
+        if profile != recipe["profile"]:
+            raise HTTPException(409, "Dataset changed. Create a new preview.")
+        report.seek(0)
+        c.finsight_app.audit.insert_one(
+            dict(actor=email, action="export.quarantine", recipe=tag, at=etl.now())
+        )
+    except BaseException:
+        report.close()
+        raise
+
+    return StreamingResponse(
+        iter(lambda: report.read(65536), b""),
+        media_type="text/csv",
+        headers={
+            "Content-Disposition": 'attachment; filename="quarantine.csv"',
+            "Cache-Control": "no-store",
+        },
+        background=BackgroundTask(report.close),
+    )
 
 
 @router.post("/recipes/{tag}/approve")
