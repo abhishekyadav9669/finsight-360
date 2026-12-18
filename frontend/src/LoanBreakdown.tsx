@@ -7,6 +7,8 @@ const dimensions = {
   lender: "Lender",
   region: "Region",
   source: "Application source",
+  tenure: "Contract tenure",
+  rate: "Annual interest rate",
 };
 
 type BreakdownRow = {
@@ -84,6 +86,8 @@ export default function LoanBreakdown({
         Applications are grouped by submission date. Approval and conversion use
         outcomes known by the selected cutoff. Loans issued and disbursed
         amounts use the issue date.
+        {(dimension === "tenure" || dimension === "rate") &&
+          " These groups use the signed loan terms. Applications without an issued loan at the cutoff appear in a separate row."}
       </p>
       {error ? (
         <p role="alert">

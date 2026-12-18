@@ -1570,7 +1570,15 @@ def test_loan_breakdown_reconciles_and_exports(env):
     web = sign(env)
     route = URL + "/analytics/loan-breakdown"
     dashboard = web.get(URL + "/analytics/loans").raise_for_status().json()["data"]
-    for dimension in ("month", "category", "region", "source", "lender"):
+    for dimension in (
+        "month",
+        "category",
+        "region",
+        "source",
+        "tenure",
+        "rate",
+        "lender",
+    ):
         params = {"dimension": dimension, "snapshot": dashboard["snapshot"]}
         output = web.get(route, params=params).raise_for_status().json()["data"]
         assert sum(r["applications"] for r in output["rows"]) == int(
@@ -1579,6 +1587,27 @@ def test_loan_breakdown_reconciles_and_exports(env):
         assert sum(Decimal(r["disbursed_INR"]) for r in output["rows"]) == Decimal(
             dashboard["metrics"]["M01"]["n"]
         )
+        if dimension in ("tenure", "rate"):
+            from openpyxl import load_workbook
+
+            issued = {r["group"]: r["issued_loans"] for r in output["rows"]}
+            assert len([n for n in issued.values() if n > 0]) >= 2
+            csv_file = web.get(route + "/export/csv", params=params).raise_for_status()
+            exported = csv.DictReader(io.StringIO(csv_file.content.decode("utf-8-sig")))
+            assert {r["group"]: int(r["issued_loans"]) for r in exported} == issued
+            sheet_file = web.get(
+                route + "/export/xlsx", params=params
+            ).raise_for_status()
+            book = load_workbook(io.BytesIO(sheet_file.content), read_only=True)
+            try:
+                values = book.active.values
+                header = next(values)
+                assert {
+                    r[header.index("group")]: r[header.index("issued_loans")]
+                    for r in values
+                } == issued
+            finally:
+                book.close()
         if dimension == "month":
             by_month = {r["month"]: r for r in dashboard["monthly"]}
             for row in output["rows"]:

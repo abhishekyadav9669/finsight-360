@@ -16,8 +16,26 @@ from .workspace import actor, client, require, wrap
 router = APIRouter(
     prefix="/api/v1/analytics", dependencies=[Depends(require("portfolio"))]
 )
-Dimension = Literal["month", "category", "lender", "region", "source"]
+Dimension = Literal["month", "category", "lender", "region", "source", "tenure", "rate"]
 NUMERIC_AMOUNT_FIELDS = ("requested_INR", "approved_requested_INR", "disbursed_INR")
+
+
+TERM_GROUPS = ("Up to 12 months", "13-24 months", "25-36 months", "Over 36 months")
+RATE_GROUPS = ("Below 10%", "10% to under 15%", "15% to under 20%", "20% and above")
+
+
+def contract_group(loan, dimension):
+    if dimension == "tenure":
+        months = loan.get("tenure_months")
+        if months is None:
+            return "Unknown"
+        return TERM_GROUPS[sum(months > upper for upper in (12, 24, 36))]
+    rate = loan.get("annual_rate")
+    if rate is None:
+        return "Unknown"
+    return RATE_GROUPS[
+        sum(rate >= lower for lower in (Decimal(".10"), Decimal(".15"), Decimal(".20")))
+    ]
 
 
 def breakdown(rows, start, end, dimension: Dimension, restricted):
@@ -30,6 +48,10 @@ def breakdown(rows, start, end, dimension: Dimension, restricted):
         )
         if dimension == "lender":
             label = row["lender"] if issued else "Unassigned"
+        elif dimension in ("tenure", "rate"):
+            label = (
+                contract_group(loan, dimension) if issued else "Not issued by cutoff"
+            )
         elif dimension == "source":
             label = app.get("source") or "Unknown"
         elif dimension != "month":
@@ -98,7 +120,13 @@ def breakdown(rows, start, end, dimension: Dimension, restricted):
     if len(hidden) == 1 and output:
         complement = min(output, key=lambda row: (sizes[row["group"]], row["group"]))
         output.remove(complement)
-    return sorted(output, key=lambda row: row["group"]), bool(hidden)
+    if dimension in ("tenure", "rate"):
+        bands = TERM_GROUPS if dimension == "tenure" else RATE_GROUPS
+        order = (*bands, "Unknown", "Not issued by cutoff")
+        output.sort(key=lambda row: order.index(row["group"]))
+    else:
+        output.sort(key=lambda row: row["group"])
+    return output, bool(hidden)
 
 
 def view(

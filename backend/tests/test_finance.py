@@ -85,6 +85,62 @@ def test_loan_breakdown_manager_hides_small_and_complementary_groups():
     assert not hidden and sum(r["applications"] for r in visible) == 26
 
 
+@pytest.mark.parametrize(
+    ("dimension", "expected"),
+    [
+        (
+            "tenure",
+            ["Up to 12 months", "13-24 months", "25-36 months", "Over 36 months"],
+        ),
+        (
+            "rate",
+            ["Below 10%", "10% to under 15%", "15% to under 20%", "20% and above"],
+        ),
+    ],
+)
+def test_contract_distribution(dimension, expected):
+    from backend.app.loan_breakdown import breakdown
+
+    day = date(2026, 1, 1)
+    rows = []
+    for i, (months, rate) in enumerate(
+        [
+            (12, D("0")),
+            (24, D(".10")),
+            (36, D(".15")),
+            (37, D(".20")),
+            (None, None),
+            (6, D(".08")),
+        ]
+    ):
+        rows.append(
+            dict(
+                app=dict(
+                    application_date=day,
+                    decision_date=day,
+                    status="approved",
+                    requested_amount=D(100),
+                    customer_id=str(i),
+                ),
+                loan=dict(
+                    principal=D(100),
+                    disbursed_date=day + timedelta(days=int(i == 5)),
+                    tenure_months=months,
+                    annual_rate=rate,
+                ),
+            )
+        )
+    values, hidden = breakdown(rows, day, day, dimension, False)
+    assert not hidden
+    assert [r["group"] for r in values] == expected + [
+        "Unknown",
+        "Not issued by cutoff",
+    ]
+    assert [r["issued_loans"] for r in values] == [1, 1, 1, 1, 1, 0]
+    assert sum(D(r["disbursed_INR"]) for r in values) == 500
+    assert breakdown(rows, day, day, dimension, True) == ([], True)
+
+
 def test_T10_stats():
     s = pd.Series([1.0, 2.0, 3.0, 4.0, None])
     v = summary(s)

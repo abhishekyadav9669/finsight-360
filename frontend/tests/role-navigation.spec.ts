@@ -86,7 +86,21 @@ for (const role of [
             ]),
         ...(role === "admin" || role === "analyst" ? analystTools : []),
       ];
-      for (const [name, title] of tabs) await open(name, title, width);
+      for (const [name, title] of tabs) {
+        await open(name, title, width);
+        if (name === "Loans" && role === "analyst") {
+          const grouping = page.getByLabel("Group loans by");
+          for (const [value, band] of [
+            ["tenure", "Up to 12 months"],
+            ["rate", "Below 10%"],
+          ]) {
+            await grouping.selectOption(value);
+            await expect(page.getByRole("rowheader", { name: band, exact: true })).toBeVisible();
+            await expect(page.getByRole("link", { name: "Download loan breakdown CSV" })).toHaveAttribute("href", new RegExp("dimension=" + value));
+            await fits(width, "Loan breakdown");
+          }
+        }
+      }
       if (role === "manager" || role === "risk")
         await expect(button("Imports")).toHaveCount(0);
       if (role === "manager")
