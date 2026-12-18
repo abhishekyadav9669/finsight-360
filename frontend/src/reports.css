@@ -1,0 +1,80 @@
+.reports article {
+  overflow-wrap: anywhere;
+}
+.reports .version {
+  margin-bottom: 14px;
+}
+.reports .answer {
+  background: #103748;
+  color: white;
+}
+.reports .answer p,
+.reports .answer small {
+  color: #bde7dd;
+}
+.reports .answer h2 {
+  margin-top: 14px;
+  font-size: 22px;
+  line-height: 1.35;
+}
+.reports .calc {
+  padding: 12px 0;
+  border-bottom: 1px solid #d9e3eb;
+}
+.reports .calc p {
+  margin: 0;
+}
+.reports .chips {
+  margin: 10px 0;
+}
+.reports .chips button {
+  font-size: 14px;
+  padding: 8px 12px;
+  text-align: left;
+}
+.reports a {
+  font-weight: 650;
+  color: #006e61;
+}
+.reports .filter select {
+  min-width: 0;
+}
+.reports details {
+  margin-top: 10px;
+}
+.shell nav:has(button:nth-of-type(6)) button.light {
+  padding: 10px 12px;
+  font-size: 14px;
+}
+@media (max-width: 680px) {
+  .reports .filter label {
+    min-width: 100%;
+  }
+  .reports article {
+    padding: 15px;
+  }
+  .reports .version h1 {
+    font-size: 29px;
+  }
+  .shell nav {
+    gap: 8px;
+  }
+  .shell nav b {
+    width: 100%;
+  }
+}
+
+.reports .followups {
+  background: #eff8f6;
+  border-left: 3px solid #007565;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-top: 16px;
+  color: #103748;
+}
+.reports .followups small {
+  color: #415e65;
+}
+.reports .followups .actions {
+  flex-wrap: wrap;
+}

@@ -1,0 +1,297 @@
+[
+  {
+    "test": "test_T21_group_split_and_train_preprocessing",
+    "seconds": 0.355,
+    "status": "passed"
+  },
+  {
+    "test": "test_T22_artifact",
+    "seconds": 0.034,
+    "status": "passed"
+  },
+  {
+    "test": "test_archive",
+    "seconds": 1.089,
+    "status": "passed"
+  },
+  {
+    "test": "test_dirty_fixture",
+    "seconds": 0.004,
+    "status": "passed"
+  },
+  {
+    "test": "test_ledger",
+    "seconds": 0.195,
+    "status": "passed"
+  },
+  {
+    "test": "test_origin",
+    "seconds": 0.015,
+    "status": "passed"
+  },
+  {
+    "test": "test_reproduce",
+    "seconds": 0.002,
+    "status": "passed"
+  },
+  {
+    "test": "test_rounding",
+    "seconds": 0.001,
+    "status": "passed"
+  },
+  {
+    "test": "test_spec",
+    "seconds": 0.019,
+    "status": "passed"
+  },
+  {
+    "test": "test_unknown",
+    "seconds": 0.013,
+    "status": "passed"
+  },
+  {
+    "test": "test_web",
+    "seconds": 0.222,
+    "status": "passed"
+  },
+  {
+    "test": "test_T12_partial_and_cutoff",
+    "seconds": 0.002,
+    "status": "passed"
+  },
+  {
+    "test": "test_T11_T14_cohort",
+    "seconds": 0.004,
+    "status": "passed"
+  },
+  {
+    "test": "test_T10_stats",
+    "seconds": 0.018,
+    "status": "passed"
+  },
+  {
+    "test": "test_T13_schedule[12000-0-12]",
+    "seconds": 0.001,
+    "status": "passed"
+  },
+  {
+    "test": "test_T13_schedule[100000-12-12]",
+    "seconds": 0.001,
+    "status": "passed"
+  },
+  {
+    "test": "test_T13_schedule[1-60-360]",
+    "seconds": 0.003,
+    "status": "passed"
+  },
+  {
+    "test": "test_T13_schedule[100000000-60-360]",
+    "seconds": 0.003,
+    "status": "passed"
+  },
+  {
+    "test": "test_T13_schedule[1-0-360]",
+    "seconds": 0.003,
+    "status": "passed"
+  },
+  {
+    "test": "test_T13_invalid[0-2-2]",
+    "seconds": 0.008,
+    "status": "passed"
+  },
+  {
+    "test": "test_T13_invalid[-1-12-1]",
+    "seconds": 0.001,
+    "status": "passed"
+  },
+  {
+    "test": "test_T13_invalid[1-61-10]",
+    "seconds": 0.001,
+    "status": "passed"
+  },
+  {
+    "test": "test_T13_invalid[1-0-2.3]",
+    "seconds": 0.001,
+    "status": "passed"
+  },
+  {
+    "test": "test_T13_invalid[1-0-361]",
+    "seconds": 0.001,
+    "status": "passed"
+  },
+  {
+    "test": "test_T13_invalid[NaN-0-1]",
+    "seconds": 0.001,
+    "status": "passed"
+  },
+  {
+    "test": "test_T12_month_end_movements_and_unobserved_vintage",
+    "seconds": 0.001,
+    "status": "passed"
+  },
+  {
+    "test": "test_T01_repeat",
+    "seconds": 18.867,
+    "status": "passed"
+  },
+  {
+    "test": "test_T02_session",
+    "seconds": 0.525,
+    "status": "passed"
+  },
+  {
+    "test": "test_T03_permission[admin]",
+    "seconds": 0.136,
+    "status": "passed"
+  },
+  {
+    "test": "test_T03_permission[analyst]",
+    "seconds": 0.154,
+    "status": "passed"
+  },
+  {
+    "test": "test_T03_permission[risk]",
+    "seconds": 0.149,
+    "status": "passed"
+  },
+  {
+    "test": "test_T03_permission[manager]",
+    "seconds": 0.15,
+    "status": "passed"
+  },
+  {
+    "test": "test_T03_permission[marketing]",
+    "seconds": 0.143,
+    "status": "passed"
+  },
+  {
+    "test": "test_T03_permission[auditor]",
+    "seconds": 0.138,
+    "status": "passed"
+  },
+  {
+    "test": "test_T05_reject",
+    "seconds": 0.163,
+    "status": "passed"
+  },
+  {
+    "test": "test_formats",
+    "seconds": 0.026,
+    "status": "passed"
+  },
+  {
+    "test": "test_T04_T06_T07_T08_publish",
+    "seconds": 0.84,
+    "status": "passed"
+  },
+  {
+    "test": "test_job_recovery_and_export",
+    "seconds": 0.197,
+    "status": "passed"
+  },
+  {
+    "test": "test_T09_real_snapshot",
+    "seconds": 2.025,
+    "status": "passed"
+  },
+  {
+    "test": "test_T13_download",
+    "seconds": 0.167,
+    "status": "passed"
+  },
+  {
+    "test": "test_mapped_upload_and_small_cohort",
+    "seconds": 0.324,
+    "status": "passed"
+  },
+  {
+    "test": "test_T23_activation_validation_and_roles",
+    "seconds": 1.02,
+    "status": "passed"
+  },
+  {
+    "test": "test_T18_T19_exports",
+    "seconds": 1.201,
+    "status": "passed"
+  },
+  {
+    "test": "test_T17_sql_scope_exports_and_examples",
+    "seconds": 8.764,
+    "status": "passed"
+  },
+  {
+    "test": "test_T38_admin_access_and_audit",
+    "seconds": 1.747,
+    "status": "passed"
+  },
+  {
+    "test": "test_T38_admin_jobs_and_limits",
+    "seconds": 0.521,
+    "status": "passed"
+  },
+  {
+    "test": "test_T36_manager_evidence",
+    "seconds": 7.155,
+    "status": "passed"
+  },
+  {
+    "test": "test_offline_policy",
+    "seconds": 0.001,
+    "status": "passed"
+  },
+  {
+    "test": "test_read_only_parser[DELETE FROM LoanFacts]",
+    "seconds": 0.02,
+    "status": "passed"
+  },
+  {
+    "test": "test_read_only_parser[SELECT * FROM LoanFacts; SELECT * FROM Aging]",
+    "seconds": 0.022,
+    "status": "passed"
+  },
+  {
+    "test": "test_read_only_parser[SELECT * FROM information_schema.tables]",
+    "seconds": 0.021,
+    "status": "passed"
+  },
+  {
+    "test": "test_read_only_parser[PRAGMA version]",
+    "seconds": 0.026,
+    "status": "passed"
+  },
+  {
+    "test": "test_read_only_parser[SELECT * FROM read_csv('anything')]",
+    "seconds": 0.025,
+    "status": "passed"
+  },
+  {
+    "test": "test_read_only_parser[SELECT * FROM unlisted]",
+    "seconds": 0.034,
+    "status": "passed"
+  },
+  {
+    "test": "test_read_only_parser[SELECT current_setting('threads') FROM Dates]",
+    "seconds": 0.024,
+    "status": "passed"
+  },
+  {
+    "test": "test_read_only_parser[SELECT * FROM LoanFacts CROSS JOIN Dates]",
+    "seconds": 0.02,
+    "status": "passed"
+  },
+  {
+    "test": "test_read_only_parser[WITH x AS (SELECT * FROM unlisted) SELECT * FROM x]",
+    "seconds": 0.022,
+    "status": "passed"
+  },
+  {
+    "test": "test_read_only_parser[SELECT * FROM Dates UNION SELECT * FROM Dates]",
+    "seconds": 0.019,
+    "status": "passed"
+  },
+  {
+    "test": "test_read_only_parser[SELECT * FROM Dates JOIN range(10) x ON true]",
+    "seconds": 0.021,
+    "status": "passed"
+  }
+]

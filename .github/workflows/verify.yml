@@ -1,0 +1,133 @@
+name: FinSight verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: finsight-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  application:
+    name: Test MongoDB, API and browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      FIN_BROWSER: chromium
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.16.0"
+      - name: Install locked application dependencies
+        run: |
+          python -m pip install -r backend/requirements.txt -r requirements-audit.txt ruff==0.14.10
+          python -m pip check
+          npm ci --prefix frontend --no-fund --no-audit
+      - name: Check Python and build React with TypeScript
+        run: |
+          ruff check --select E9,F63,F7,F82 backend scripts
+          ruff format --check backend scripts/compose_check.py scripts/admin_browser_check.py
+          npm run build --prefix frontend
+      - name: Prepare MongoDB binary for isolated replica tests
+        run: |
+          container=$(docker create mongo:8.0)
+          docker cp "$container:/usr/bin/mongod" "$RUNNER_TEMP/mongod"
+          for tool in mongodump mongorestore; do
+            docker cp "$container:/usr/bin/$tool" "$RUNNER_TEMP/$tool"
+            chmod +x "$RUNNER_TEMP/$tool"
+          done
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          docker rm -v "$container"
+          chmod +x "$RUNNER_TEMP/mongod"
+          "$RUNNER_TEMP/mongod" --version
+          echo "MONGOD_BIN=$RUNNER_TEMP/mongod" >> "$GITHUB_ENV"
+      - name: Run unit, migration, integration and permission tests
+        run: python -I scripts/check_offline.py
+      - name: Test native MongoDB recovery on a disposable replica
+        run: python -m scripts.native_drill
+      - name: Install the project Playwright browser
+        working-directory: frontend
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify browser journeys and authenticated report download
+        run: python -m scripts.admin_browser_check
+
+  stack:
+    name: Verify Docker Compose startup and persistence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install httpx==0.28.1
+      - name: Check configuration, fresh seed, worker and restart
+        run: python -m scripts.compose_check
+
+  security:
+    name: Check source archive and dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.16.0"
+      - name: Install checks
+        run: python -m pip install pip-audit==2.10.1 pymongo==4.20.3
+      - name: Screen tracked files and bundled models
+        run: |
+          git archive --format=zip --prefix=finsight-360/ -o "$RUNNER_TEMP/source.zip" HEAD
+          python -m scripts.check_release "$RUNNER_TEMP/source.zip"
+      - name: Audit Python dependencies
+        run: python -m pip_audit --strict -r backend/requirements.txt -r requirements-audit.txt
+      - name: Audit npm lockfile
+        if: ${{ !cancelled() }}
+        working-directory: frontend
+        run: npm audit --package-lock-only --audit-level=high
+
+  package:
+    name: Package checked source
+    needs: [application, stack, security]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and verify the exact source archive
+        run: |
+          python -m pip install pymongo==4.20.3
+          git archive --format=zip --prefix=finsight-360/ -o FinSight_360.zip HEAD
+          python -m scripts.check_release FinSight_360.zip
+          sha256sum FinSight_360.zip > FinSight_360.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: finsight-source-${{ github.sha }}
+          path: |
+            FinSight_360.zip
+            FinSight_360.zip.sha256
+          if-no-files-found: error
+          retention-days: 7

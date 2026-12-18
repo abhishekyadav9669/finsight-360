@@ -1,0 +1,361 @@
+day,product,issue,response,synthetic_phrase
+2025-12-23,Personal,Fees,Correction,unexpected charge
+2026-05-15,Vehicle,Repayment,Refund,duplicate debit
+2026-06-13,Education,Statement,Pending,statement balance incorrect
+2026-06-23,Business,Statement,Pending,statement delayed
+2026-10-13,Education,Service,Correction,support response unclear
+2026-09-12,Business,Service,Correction,application update missing
+2026-07-10,Education,Fees,Correction,duplicate fee
+2026-06-22,Business,Service,Refund,support delayed
+2026-10-24,Business,Repayment,Explanation,payment missing
+2025-12-27,Business,Fees,Explanation,unexpected charge
+2026-07-28,Vehicle,Statement,Explanation,statement balance incorrect
+2026-05-29,Vehicle,Fees,Pending,charge unclear
+2026-07-31,Education,Service,Explanation,application update missing
+2026-11-17,Vehicle,Repayment,Correction,payment pending
+2026-04-13,Education,Repayment,Correction,duplicate debit
+2026-11-22,Personal,Statement,Explanation,statement balance incorrect
+2026-05-12,Education,Service,Correction,application update missing
+2025-12-23,Personal,Service,Explanation,support delayed
+2026-07-18,Personal,Service,Refund,support delayed
+2026-08-31,Education,Repayment,Refund,duplicate debit
+2026-06-30,Business,Service,Correction,application update missing
+2026-01-26,Education,Statement,Correction,statement missing
+2025-12-15,Personal,Repayment,Explanation,duplicate debit
+2026-10-27,Education,Fees,Pending,unexpected charge
+2026-05-14,Business,Repayment,Refund,duplicate debit
+2026-06-21,Business,Service,Pending,support response unclear
+2026-06-23,Business,Service,Explanation,application update missing
+2026-08-06,Personal,Repayment,Refund,payment pending
+2026-11-04,Personal,Repayment,Explanation,payment missing
+2026-11-29,Personal,Statement,Explanation,statement delayed
+2025-12-19,Business,Service,Correction,support delayed
+2026-03-07,Vehicle,Statement,Correction,statement delayed
+2026-04-02,Personal,Repayment,Explanation,duplicate debit
+2025-12-23,Education,Repayment,Pending,payment missing
+2026-11-20,Education,Repayment,Pending,payment pending
+2026-08-06,Education,Service,Explanation,support delayed
+2026-07-25,Personal,Service,Pending,application update missing
+2026-12-01,Vehicle,Repayment,Refund,payment missing
+2026-03-04,Vehicle,Statement,Correction,statement missing
+2026-03-11,Education,Repayment,Explanation,payment pending
+2026-06-04,Education,Fees,Correction,duplicate fee
+2026-05-27,Education,Fees,Correction,duplicate fee
+2026-08-03,Education,Service,Correction,application update missing
+2026-03-23,Education,Fees,Correction,duplicate fee
+2026-10-24,Business,Repayment,Pending,payment missing
+2026-10-26,Business,Statement,Refund,statement balance incorrect
+2026-11-12,Vehicle,Statement,Pending,statement delayed
+2026-06-24,Education,Fees,Refund,unexpected charge
+2026-01-22,Education,Fees,Pending,duplicate fee
+2026-04-26,Personal,Fees,Pending,duplicate fee
+2026-03-21,Personal,Statement,Refund,statement delayed
+2026-11-17,Education,Repayment,Correction,duplicate debit
+2026-08-27,Education,Service,Refund,support delayed
+2026-01-26,Education,Fees,Pending,unexpected charge
+2026-07-08,Vehicle,Statement,Explanation,statement balance incorrect
+2026-05-28,Education,Statement,Correction,statement delayed
+2026-08-13,Business,Service,Refund,application update missing
+2025-12-05,Personal,Repayment,Correction,payment pending
+2026-06-19,Education,Fees,Correction,duplicate fee
+2026-03-29,Education,Fees,Refund,charge unclear
+2026-02-25,Vehicle,Fees,Refund,unexpected charge
+2026-01-17,Business,Fees,Pending,unexpected charge
+2026-06-09,Business,Fees,Refund,duplicate fee
+2026-09-07,Personal,Fees,Refund,charge unclear
+2026-09-23,Business,Service,Explanation,support delayed
+2026-01-28,Education,Fees,Pending,duplicate fee
+2026-08-20,Personal,Fees,Refund,unexpected charge
+2026-09-14,Education,Statement,Explanation,statement delayed
+2026-09-05,Education,Statement,Correction,statement missing
+2026-07-16,Education,Service,Correction,support delayed
+2026-11-27,Vehicle,Service,Correction,support delayed
+2026-04-03,Business,Fees,Explanation,unexpected charge
+2026-05-25,Education,Fees,Pending,charge unclear
+2026-09-15,Business,Fees,Explanation,duplicate fee
+2026-10-27,Business,Repayment,Pending,duplicate debit
+2026-10-08,Business,Service,Correction,application update missing
+2026-09-27,Vehicle,Fees,Correction,duplicate fee
+2025-12-25,Vehicle,Statement,Correction,statement delayed
+2026-04-27,Personal,Fees,Explanation,unexpected charge
+2026-11-03,Business,Fees,Pending,duplicate fee
+2026-09-24,Personal,Statement,Correction,statement balance incorrect
+2026-01-25,Vehicle,Repayment,Pending,duplicate debit
+2026-11-20,Business,Repayment,Explanation,payment pending
+2026-11-22,Personal,Statement,Pending,statement delayed
+2026-06-07,Business,Fees,Refund,unexpected charge
+2026-08-05,Education,Service,Explanation,application update missing
+2026-04-21,Business,Statement,Pending,statement missing
+2026-02-05,Business,Repayment,Refund,payment missing
+2026-09-05,Business,Repayment,Pending,duplicate debit
+2026-05-26,Business,Repayment,Explanation,payment pending
+2026-10-17,Business,Statement,Correction,statement missing
+2026-02-03,Education,Statement,Correction,statement delayed
+2026-10-24,Education,Repayment,Pending,payment missing
+2026-06-23,Education,Repayment,Refund,duplicate debit
+2026-01-14,Business,Fees,Explanation,duplicate fee
+2026-08-07,Personal,Statement,Explanation,statement delayed
+2026-04-24,Personal,Fees,Pending,duplicate fee
+2026-11-14,Business,Fees,Correction,duplicate fee
+2026-09-28,Personal,Repayment,Explanation,payment pending
+2026-07-30,Education,Service,Explanation,application update missing
+2026-06-27,Vehicle,Statement,Pending,statement balance incorrect
+2026-02-22,Vehicle,Statement,Correction,statement missing
+2026-04-04,Education,Repayment,Pending,payment missing
+2026-01-16,Vehicle,Repayment,Refund,payment pending
+2026-04-27,Education,Repayment,Correction,payment pending
+2026-09-30,Business,Service,Refund,support delayed
+2026-06-10,Vehicle,Statement,Pending,statement delayed
+2026-01-20,Vehicle,Statement,Explanation,statement delayed
+2026-09-27,Education,Fees,Pending,duplicate fee
+2026-10-22,Vehicle,Fees,Correction,unexpected charge
+2026-03-05,Business,Service,Explanation,support response unclear
+2026-03-13,Business,Statement,Refund,statement balance incorrect
+2026-04-17,Personal,Repayment,Explanation,payment pending
+2026-05-10,Vehicle,Fees,Pending,unexpected charge
+2026-09-27,Education,Fees,Pending,duplicate fee
+2026-05-04,Education,Repayment,Correction,duplicate debit
+2026-04-15,Personal,Statement,Pending,statement balance incorrect
+2026-06-06,Vehicle,Repayment,Correction,payment missing
+2026-08-22,Business,Repayment,Pending,payment pending
+2026-01-28,Business,Service,Correction,application update missing
+2026-03-28,Education,Repayment,Refund,payment missing
+2026-07-27,Personal,Service,Explanation,support delayed
+2025-12-08,Vehicle,Fees,Refund,charge unclear
+2026-04-20,Education,Fees,Explanation,duplicate fee
+2026-03-04,Business,Service,Pending,support delayed
+2026-05-23,Business,Service,Explanation,application update missing
+2026-08-26,Personal,Statement,Correction,statement balance incorrect
+2026-11-13,Personal,Fees,Correction,duplicate fee
+2026-01-09,Business,Service,Explanation,application update missing
+2026-09-22,Business,Fees,Refund,duplicate fee
+2026-06-21,Vehicle,Fees,Explanation,duplicate fee
+2026-11-19,Personal,Fees,Refund,unexpected charge
+2026-05-12,Business,Repayment,Explanation,duplicate debit
+2026-08-06,Vehicle,Statement,Explanation,statement missing
+2026-02-04,Business,Service,Correction,support delayed
+2026-05-09,Vehicle,Fees,Correction,unexpected charge
+2026-10-16,Vehicle,Statement,Refund,statement delayed
+2026-05-07,Business,Repayment,Explanation,payment pending
+2026-11-12,Business,Repayment,Refund,payment missing
+2026-08-10,Personal,Statement,Refund,statement missing
+2026-02-27,Vehicle,Fees,Pending,charge unclear
+2026-06-21,Vehicle,Statement,Refund,statement delayed
+2026-07-27,Personal,Repayment,Correction,payment missing
+2026-10-28,Education,Statement,Pending,statement delayed
+2026-11-21,Vehicle,Fees,Pending,unexpected charge
+2026-04-17,Personal,Fees,Correction,duplicate fee
+2026-04-16,Business,Fees,Correction,charge unclear
+2026-01-14,Personal,Repayment,Refund,payment pending
+2026-01-02,Vehicle,Repayment,Pending,payment missing
+2026-08-30,Education,Fees,Correction,unexpected charge
+2025-12-12,Business,Service,Explanation,support response unclear
+2026-05-29,Education,Statement,Pending,statement delayed
+2026-10-17,Vehicle,Statement,Refund,statement balance incorrect
+2026-02-09,Business,Fees,Correction,unexpected charge
+2026-10-27,Education,Statement,Explanation,statement balance incorrect
+2026-07-04,Vehicle,Repayment,Correction,payment missing
+2026-07-01,Education,Statement,Refund,statement balance incorrect
+2026-06-15,Education,Statement,Pending,statement missing
+2026-08-29,Vehicle,Repayment,Explanation,payment pending
+2026-09-03,Business,Service,Explanation,support response unclear
+2026-06-07,Education,Service,Correction,application update missing
+2026-05-15,Personal,Fees,Pending,charge unclear
+2026-09-30,Business,Statement,Refund,statement missing
+2026-02-19,Education,Service,Correction,support response unclear
+2026-04-29,Personal,Fees,Explanation,unexpected charge
+2026-08-18,Business,Fees,Pending,unexpected charge
+2026-06-05,Business,Repayment,Correction,payment pending
+2026-10-08,Education,Statement,Explanation,statement delayed
+2026-03-19,Personal,Repayment,Refund,payment pending
+2026-02-19,Education,Repayment,Pending,duplicate debit
+2026-11-03,Vehicle,Repayment,Pending,payment pending
+2026-04-21,Education,Statement,Pending,statement delayed
+2026-04-15,Business,Statement,Refund,statement delayed
+2026-01-07,Education,Service,Refund,application update missing
+2026-04-01,Education,Service,Pending,support delayed
+2026-09-14,Vehicle,Fees,Explanation,charge unclear
+2026-06-18,Education,Statement,Refund,statement delayed
+2025-12-20,Vehicle,Repayment,Refund,duplicate debit
+2026-03-06,Education,Statement,Pending,statement balance incorrect
+2026-01-28,Business,Statement,Explanation,statement balance incorrect
+2026-01-26,Education,Fees,Explanation,duplicate fee
+2026-02-10,Vehicle,Repayment,Correction,payment pending
+2026-01-12,Education,Service,Correction,support delayed
+2026-10-24,Business,Repayment,Explanation,payment missing
+2026-09-22,Business,Repayment,Explanation,payment pending
+2026-10-22,Personal,Fees,Explanation,charge unclear
+2026-04-12,Personal,Repayment,Refund,payment pending
+2026-02-07,Education,Service,Pending,support response unclear
+2026-08-17,Education,Service,Pending,support response unclear
+2026-07-16,Education,Statement,Pending,statement balance incorrect
+2026-04-12,Vehicle,Statement,Explanation,statement missing
+2026-10-08,Personal,Repayment,Pending,payment missing
+2025-12-15,Education,Fees,Pending,charge unclear
+2026-10-21,Business,Service,Explanation,support response unclear
+2026-05-04,Business,Service,Pending,application update missing
+2026-06-06,Business,Statement,Correction,statement missing
+2025-12-30,Personal,Service,Explanation,support delayed
+2026-02-21,Vehicle,Service,Correction,support response unclear
+2026-10-13,Vehicle,Repayment,Explanation,duplicate debit
+2026-03-16,Education,Statement,Explanation,statement missing
+2025-12-29,Education,Service,Pending,application update missing
+2026-11-29,Vehicle,Repayment,Refund,duplicate debit
+2025-12-05,Personal,Service,Explanation,support delayed
+2026-03-15,Vehicle,Fees,Explanation,charge unclear
+2026-05-23,Vehicle,Statement,Correction,statement balance incorrect
+2026-03-29,Vehicle,Fees,Pending,charge unclear
+2026-05-18,Personal,Repayment,Pending,payment missing
+2026-02-02,Business,Service,Correction,support delayed
+2026-11-19,Business,Repayment,Correction,payment pending
+2026-01-07,Education,Repayment,Pending,payment missing
+2026-11-24,Education,Fees,Correction,unexpected charge
+2026-07-01,Vehicle,Service,Pending,support response unclear
+2026-02-25,Education,Service,Explanation,support response unclear
+2026-06-29,Vehicle,Repayment,Pending,payment pending
+2026-08-03,Personal,Service,Pending,application update missing
+2026-09-21,Vehicle,Service,Correction,application update missing
+2026-09-26,Vehicle,Repayment,Correction,duplicate debit
+2026-07-07,Business,Fees,Pending,charge unclear
+2026-11-22,Personal,Fees,Explanation,unexpected charge
+2026-07-18,Vehicle,Statement,Refund,statement delayed
+2026-11-08,Education,Fees,Correction,duplicate fee
+2026-06-01,Business,Fees,Explanation,charge unclear
+2026-08-14,Personal,Service,Explanation,support response unclear
+2026-05-26,Business,Statement,Explanation,statement delayed
+2026-06-30,Vehicle,Statement,Correction,statement delayed
+2026-01-04,Education,Service,Explanation,support delayed
+2026-05-01,Personal,Repayment,Pending,payment missing
+2026-08-13,Business,Statement,Pending,statement missing
+2026-08-09,Personal,Repayment,Correction,duplicate debit
+2026-01-05,Personal,Statement,Pending,statement delayed
+2026-10-13,Personal,Repayment,Pending,payment missing
+2025-12-05,Vehicle,Statement,Correction,statement delayed
+2026-10-30,Education,Statement,Correction,statement balance incorrect
+2026-04-10,Education,Fees,Refund,duplicate fee
+2026-08-04,Personal,Repayment,Explanation,payment pending
+2026-04-25,Personal,Repayment,Explanation,duplicate debit
+2026-04-27,Vehicle,Statement,Explanation,statement balance incorrect
+2025-12-09,Education,Statement,Explanation,statement balance incorrect
+2026-01-11,Vehicle,Fees,Refund,charge unclear
+2026-08-10,Vehicle,Repayment,Pending,payment pending
+2026-09-13,Vehicle,Statement,Refund,statement delayed
+2025-12-09,Personal,Fees,Explanation,duplicate fee
+2026-02-10,Business,Repayment,Refund,payment missing
+2026-10-10,Vehicle,Fees,Correction,charge unclear
+2026-08-11,Personal,Fees,Explanation,charge unclear
+2026-02-06,Business,Statement,Correction,statement balance incorrect
+2025-12-06,Business,Statement,Correction,statement balance incorrect
+2026-01-05,Business,Statement,Correction,statement missing
+2026-08-06,Personal,Fees,Correction,duplicate fee
+2026-04-08,Education,Repayment,Refund,payment pending
+2026-02-25,Business,Fees,Correction,unexpected charge
+2025-12-05,Personal,Fees,Correction,duplicate fee
+2026-01-29,Business,Fees,Refund,unexpected charge
+2026-03-25,Vehicle,Repayment,Correction,payment pending
+2026-05-10,Education,Repayment,Correction,payment missing
+2026-04-26,Personal,Repayment,Refund,payment missing
+2026-09-10,Personal,Service,Pending,support delayed
+2026-08-22,Personal,Fees,Refund,charge unclear
+2026-05-18,Personal,Fees,Correction,charge unclear
+2026-01-03,Vehicle,Service,Explanation,support delayed
+2026-03-31,Business,Statement,Explanation,statement delayed
+2026-05-21,Personal,Service,Explanation,support delayed
+2026-10-18,Business,Statement,Explanation,statement missing
+2026-03-22,Education,Service,Explanation,support response unclear
+2026-08-02,Vehicle,Statement,Refund,statement balance incorrect
+2026-08-03,Education,Service,Explanation,support delayed
+2025-12-25,Education,Repayment,Correction,duplicate debit
+2026-08-21,Vehicle,Service,Explanation,application update missing
+2025-12-25,Vehicle,Service,Correction,application update missing
+2026-04-27,Vehicle,Statement,Refund,statement missing
+2026-06-25,Personal,Statement,Correction,statement missing
+2026-04-18,Vehicle,Repayment,Correction,payment pending
+2026-04-13,Education,Repayment,Pending,duplicate debit
+2025-12-10,Personal,Fees,Refund,unexpected charge
+2026-05-10,Education,Statement,Refund,statement delayed
+2026-03-24,Personal,Service,Pending,support response unclear
+2026-01-27,Education,Repayment,Refund,payment missing
+2026-05-13,Business,Statement,Pending,statement delayed
+2026-09-03,Personal,Statement,Pending,statement delayed
+2026-11-25,Vehicle,Statement,Refund,statement balance incorrect
+2026-10-27,Business,Statement,Refund,statement balance incorrect
+2026-01-08,Personal,Service,Explanation,support delayed
+2026-09-24,Education,Repayment,Pending,duplicate debit
+2026-03-05,Education,Service,Refund,support delayed
+2026-11-19,Personal,Statement,Correction,statement missing
+2026-06-21,Personal,Fees,Correction,duplicate fee
+2026-01-14,Education,Fees,Correction,duplicate fee
+2026-08-01,Education,Repayment,Pending,payment missing
+2026-06-19,Education,Fees,Correction,charge unclear
+2026-09-06,Education,Repayment,Refund,payment missing
+2026-08-03,Personal,Service,Pending,support response unclear
+2026-08-05,Personal,Statement,Explanation,statement missing
+2026-03-19,Business,Statement,Correction,statement balance incorrect
+2025-12-03,Business,Statement,Refund,statement balance incorrect
+2025-12-06,Personal,Fees,Explanation,unexpected charge
+2026-11-22,Business,Fees,Correction,charge unclear
+2026-03-13,Vehicle,Statement,Correction,statement balance incorrect
+2025-12-20,Business,Repayment,Refund,payment pending
+2026-02-01,Personal,Fees,Refund,unexpected charge
+2026-02-22,Vehicle,Statement,Explanation,statement missing
+2026-06-26,Education,Repayment,Pending,payment pending
+2026-04-20,Education,Fees,Correction,unexpected charge
+2026-03-11,Personal,Repayment,Refund,payment pending
+2026-03-30,Education,Repayment,Pending,duplicate debit
+2026-08-21,Vehicle,Statement,Refund,statement balance incorrect
+2026-05-27,Personal,Service,Explanation,application update missing
+2026-02-10,Vehicle,Statement,Refund,statement balance incorrect
+2026-01-14,Education,Service,Explanation,application update missing
+2026-04-15,Personal,Fees,Pending,duplicate fee
+2026-01-19,Education,Service,Refund,support response unclear
+2026-02-15,Personal,Fees,Explanation,unexpected charge
+2026-06-03,Personal,Statement,Correction,statement balance incorrect
+2026-09-16,Business,Repayment,Correction,payment missing
+2026-01-06,Vehicle,Fees,Explanation,duplicate fee
+2026-07-31,Business,Repayment,Explanation,duplicate debit
+2026-01-07,Personal,Repayment,Explanation,payment missing
+2026-11-21,Vehicle,Statement,Explanation,statement delayed
+2026-06-06,Education,Repayment,Refund,payment missing
+2026-08-06,Vehicle,Statement,Pending,statement balance incorrect
+2026-05-06,Education,Fees,Pending,unexpected charge
+2026-07-24,Vehicle,Fees,Pending,charge unclear
+2026-01-28,Vehicle,Repayment,Explanation,payment pending
+2026-08-06,Vehicle,Fees,Explanation,duplicate fee
+2026-01-27,Vehicle,Service,Explanation,support response unclear
+2026-01-13,Business,Fees,Correction,duplicate fee
+2026-05-29,Business,Fees,Correction,charge unclear
+2026-05-18,Personal,Repayment,Refund,duplicate debit
+2026-08-11,Personal,Fees,Explanation,charge unclear
+2026-01-08,Education,Statement,Pending,statement balance incorrect
+2026-10-16,Vehicle,Repayment,Refund,payment missing
+2026-03-13,Personal,Service,Pending,application update missing
+2026-02-14,Education,Repayment,Pending,payment missing
+2026-09-01,Vehicle,Fees,Correction,charge unclear
+2026-04-15,Business,Repayment,Correction,duplicate debit
+2025-12-19,Vehicle,Service,Explanation,support delayed
+2026-02-23,Business,Repayment,Refund,duplicate debit
+2026-04-26,Business,Service,Correction,support delayed
+2026-11-02,Personal,Service,Pending,support delayed
+2026-04-04,Education,Statement,Explanation,statement missing
+2026-10-03,Vehicle,Service,Correction,application update missing
+2026-02-10,Vehicle,Fees,Explanation,duplicate fee
+2026-04-29,Education,Statement,Explanation,statement balance incorrect
+2026-02-01,Business,Statement,Refund,statement missing
+2026-05-07,Education,Repayment,Refund,payment pending
+2026-09-21,Vehicle,Service,Pending,application update missing
+2026-06-07,Business,Service,Pending,application update missing
+2026-09-01,Personal,Statement,Pending,statement balance incorrect
+2026-07-15,Business,Service,Refund,support response unclear
+2026-09-17,Education,Service,Explanation,support delayed
+2026-01-19,Personal,Service,Refund,support response unclear
+2026-06-13,Education,Service,Explanation,application update missing
+2026-01-13,Education,Fees,Refund,unexpected charge
+2025-12-22,Education,Fees,Correction,charge unclear
+2026-10-09,Education,Fees,Refund,charge unclear
+2026-08-02,Business,Service,Pending,application update missing
+2026-07-11,Vehicle,Fees,Refund,duplicate fee
+2026-01-05,Education,Fees,Correction,duplicate fee
+2026-06-29,Business,Statement,Correction,statement missing
+2026-06-25,Education,Repayment,Pending,payment missing
+2026-03-10,Vehicle,Statement,Refund,statement delayed

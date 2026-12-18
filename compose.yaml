@@ -1,0 +1,249 @@
+{
+  "name": "finsight360",
+  "services": {
+    "keys": {
+      "build": {
+        "context": ".",
+        "target": "backend"
+      },
+      "command": [
+        "python",
+        "-m",
+        "scripts.container_runtime",
+        "keys"
+      ],
+      "volumes": [
+        "replica:/keys/replica",
+        "owner:/keys/owner",
+        "migrate:/keys/migrate",
+        "api:/keys/api",
+        "worker:/keys/worker",
+        "logins:/keys/logins",
+        "storage:/keys/storage"
+      ],
+      "networks": [
+        "private"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "user": "0:0"
+    },
+    "db": {
+      "image": "mongo:8.0",
+      "command": [
+        "mongod",
+        "--replSet",
+        "finLocal",
+        "--bind_ip_all",
+        "--auth",
+        "--keyFile",
+        "/keys/replica/secret",
+        "--wiredTigerCacheSizeGB",
+        "0.25"
+      ],
+      "volumes": [
+        "database:/data/db",
+        "replica:/keys/replica:ro"
+      ],
+      "networks": [
+        "private"
+      ],
+      "depends_on": {
+        "keys": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "restart": "unless-stopped"
+    },
+    "db-init": {
+      "build": {
+        "context": ".",
+        "target": "backend"
+      },
+      "command": [
+        "python",
+        "-m",
+        "scripts.container_runtime",
+        "db-init"
+      ],
+      "volumes": [
+        "owner:/keys/owner:ro",
+        "migrate:/keys/migrate:ro",
+        "api:/keys/api:ro",
+        "worker:/keys/worker:ro"
+      ],
+      "depends_on": {
+        "db": {
+          "condition": "service_started"
+        }
+      },
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "network_mode": "service:db"
+    },
+    "migrate": {
+      "build": {
+        "context": ".",
+        "target": "backend"
+      },
+      "command": [
+        "python",
+        "-m",
+        "scripts.container_runtime",
+        "migrate"
+      ],
+      "volumes": [
+        "migrate:/keys/migrate:ro"
+      ],
+      "depends_on": {
+        "db-init": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "networks": [
+        "private"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ]
+    },
+    "seed": {
+      "build": {
+        "context": ".",
+        "target": "backend"
+      },
+      "command": [
+        "python",
+        "-m",
+        "scripts.container_runtime",
+        "seed"
+      ],
+      "volumes": [
+        "migrate:/keys/migrate:ro",
+        "logins:/keys/logins"
+      ],
+      "depends_on": {
+        "migrate": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "networks": [
+        "private"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "profiles": [
+        "tools"
+      ]
+    },
+    "worker": {
+      "build": {
+        "context": ".",
+        "target": "backend"
+      },
+      "command": [
+        "python",
+        "-m",
+        "scripts.container_runtime",
+        "worker"
+      ],
+      "volumes": [
+        "worker:/keys/worker:ro",
+        "storage:/storage"
+      ],
+      "depends_on": {
+        "migrate": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "networks": [
+        "private"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "restart": "unless-stopped"
+    },
+    "api": {
+      "build": {
+        "context": ".",
+        "target": "backend"
+      },
+      "command": [
+        "python",
+        "-m",
+        "scripts.container_runtime",
+        "api"
+      ],
+      "volumes": [
+        "api:/keys/api:ro",
+        "storage:/storage"
+      ],
+      "depends_on": {
+        "migrate": {
+          "condition": "service_completed_successfully"
+        },
+        "worker": {
+          "condition": "service_started"
+        }
+      },
+      "networks": [
+        "private"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "restart": "unless-stopped",
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health/ready', timeout=4)"
+        ],
+        "interval": "10s",
+        "timeout": "6s",
+        "retries": 15,
+        "start_period": "20s"
+      }
+    },
+    "frontend": {
+      "build": {
+        "context": ".",
+        "target": "frontend"
+      },
+      "ports": [
+        "127.0.0.1:${FINSIGHT_PORT:-3000}:8080"
+      ],
+      "networks": [
+        "private",
+        "entry"
+      ],
+      "depends_on": {
+        "api": {
+          "condition": "service_healthy"
+        }
+      },
+      "restart": "unless-stopped"
+    }
+  },
+  "volumes": {
+    "replica": {},
+    "owner": {},
+    "migrate": {},
+    "api": {},
+    "worker": {},
+    "logins": {},
+    "storage": {},
+    "database": {}
+  },
+  "networks": {
+    "private": {
+      "internal": true
+    },
+    "entry": {}
+  }
+}

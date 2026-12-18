@@ -1,0 +1,81 @@
+{
+  "as_of": "2026-12-01",
+  "currency": "INR",
+  "fixture_zero_based_rows": {
+    "broken_ref": [
+      5
+    ],
+    "duplicate_id": [
+      2
+    ],
+    "invalid_amount": [
+      6
+    ],
+    "invalid_date": [
+      3
+    ],
+    "missing_optional": [
+      1
+    ],
+    "negative": [
+      4
+    ],
+    "replayed_event": [
+      7
+    ]
+  },
+  "kind": "synthetic",
+  "profile": "demo",
+  "schema_version": 1,
+  "seed": 57,
+  "tables": {
+    "campaigns": {
+      "rows": 12,
+      "sha256": "3c83b1eca09fdeefa813bbdfa21ec04dee84b295d1850fd09285a9f8e46cdb2c"
+    },
+    "customers": {
+      "rows": 1000,
+      "sha256": "5210cb4d9aa9521b39d6d8caaf4eceef05efa0c250fa10033c0fb37ccdb46157"
+    },
+    "dirty_fixture": {
+      "rows": 20,
+      "sha256": "fe990fdfce4dd3edc7babbbd66cc63068298e01bcae2d0c450f4a4f7b744e2ce"
+    },
+    "lenders": {
+      "rows": 10,
+      "sha256": "72cc70775919de69da8a35117e634e598409728392112e0f218ac0c2686dc915"
+    },
+    "loan_applications": {
+      "rows": 2000,
+      "sha256": "a7db7fa5250e03d2069671e371d1c200ebd53388a7c46ec57d8c5719b36a3193"
+    },
+    "loan_products": {
+      "rows": 3,
+      "sha256": "2f217b172f560c66286b175a3caed9f31eb05103c9a7833fec4031851a825426"
+    },
+    "loans": {
+      "rows": 1200,
+      "sha256": "2588140f0bc0be25be76da0b4dbab4c4859fdf1719f5e134b6f416ef92f5bd1a"
+    },
+    "repayment_schedules": {
+      "rows": 18084,
+      "sha256": "7312e4087da41c89e672e4ea72efde2a1c650491e759d6d77a20d64609f8b58c"
+    },
+    "repayments": {
+      "rows": 8227,
+      "sha256": "cfd6caf0e06db34c19b95072504ad0945b0f8505d299e9aa41d2474b9da26e05"
+    },
+    "transactions": {
+      "rows": 9427,
+      "sha256": "0a7c0a82bba79d52ffa996d1811e712684b4959a37990a1372f51deb31e94b43"
+    },
+    "website_events": {
+      "rows": 50000,
+      "sha256": "ea4228603b17fcf2082d991774a9fbd49438612b2041d9d6253cc95681251496"
+    },
+    "website_sessions": {
+      "rows": 10000,
+      "sha256": "8c8bffb94aa9acc43962efa30f2e976fede6b5c7c7506020a23620445a86e5b5"
+    }
+  }
+}

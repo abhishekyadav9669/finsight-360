@@ -1,0 +1,116 @@
+.marketing .mature {
+  padding-bottom: 10px;
+  min-width: 155px;
+}
+.marketing .step {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1.2fr 0.75fr;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.marketing .step > :first-child {
+  text-align: left;
+}
+.track {
+  height: 5px;
+  background: #edf2f4;
+  border-radius: 5px;
+  margin-top: 3px;
+}
+.track i {
+  display: block;
+  background: #098474;
+  height: 100%;
+  border-radius: 5px;
+}
+.marketing .activity {
+  position: relative;
+  min-width: 0;
+}
+.marketing .activity article {
+  height: 100%;
+}
+.marketing .activity button {
+  position: absolute;
+  z-index: 1;
+  right: 16px;
+  top: 14px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+.marketing .activity h2 {
+  padding-right: 82px;
+}
+.marketing .table {
+  max-height: 400px;
+}
+.marketing th {
+  position: sticky;
+  top: 0;
+}
+.marketing .editor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  gap: 12px;
+  margin: 16px 0;
+  align-items: start;
+}
+.marketing .editor select,
+.marketing .editor textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  font: inherit;
+  padding: 11px;
+  border: 1px solid #bacbd4;
+  border-radius: 8px;
+  background: #f9fbfc;
+}
+.marketing .editor textarea {
+  font-weight: 400;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.marketing article {
+  overflow-wrap: anywhere;
+}
+.marketing a {
+  font-weight: 600;
+  color: #006b61;
+}
+.marketing summary {
+  color: #08655e;
+  font-weight: 600;
+}
+.marketing .entry {
+  border-top: 1px solid #d9e3eb;
+  padding: 16px 0;
+}
+.marketing .entry p {
+  margin: 5px 0;
+}
+@media (max-width: 600px) {
+  .marketing .step {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .marketing .step small {
+    font-size: 11px;
+  }
+  .marketing article {
+    padding: 15px;
+  }
+  .marketing .switches button {
+    padding: 8px;
+  }
+  .marketing .activity h2 {
+    font-size: 16px;
+  }
+  .marketing .filter label {
+    min-width: 100%;
+  }
+}

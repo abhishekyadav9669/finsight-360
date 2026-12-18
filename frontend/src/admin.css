@@ -1,0 +1,145 @@
+.administration .numbers article {
+  padding: 17px 20px;
+}
+.administration .numbers b {
+  font-size: 27px;
+}
+.administration .actions input[type="search"] {
+  width: 210px;
+  max-width: 100%;
+  margin: 0;
+}
+.administration .actions button,
+.administration td button {
+  padding: 9px 14px;
+  font-size: 14px;
+}
+.administration table th,
+.administration table td {
+  text-align: left;
+  white-space: nowrap;
+}
+.administration .table {
+  margin-bottom: 4px;
+}
+.administration .table tr:hover td {
+  background: #f6fafb;
+}
+.administration .tag {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  background: #edf2f6;
+  color: #3d5564;
+  border-radius: 30px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.administration .tag:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.tag.active,
+.tag.done {
+  background: #daf4ea;
+  color: #076255;
+}
+.tag.failed,
+.tag.disabled {
+  background: #ffede8;
+  color: #963a28;
+}
+.tag.running,
+.tag.queued {
+  background: #fff2d1;
+  color: #76510a;
+}
+.administration .editor {
+  padding: 18px;
+  border: 1px solid #b2d9d1;
+  background: #f2faf8;
+  border-radius: 10px;
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+.administration .editor p {
+  margin-top: 0;
+}
+.admin-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  gap: 16px;
+}
+.administration select {
+  background: white;
+  font-size: 15px;
+  border: 1px solid #b7cdd9;
+  border-radius: 8px;
+  padding: 11px;
+  color: #163344;
+  display: block;
+  max-width: 100%;
+}
+.admin-fields select {
+  width: 100%;
+  margin: 6px 0 16px;
+  height: 45px;
+}
+.admin-fields .alias {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.admin-fields .alias input {
+  min-width: 0;
+}
+.admin-fields .alias span {
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+.admin-fields .check {
+  margin: 34px 0 14px;
+}
+.administration code {
+  font:
+    13px Consolas,
+    monospace;
+  color: #205777;
+  overflow-wrap: anywhere;
+}
+.administration [role="status"],
+.account [role="status"] {
+  color: #087567;
+  font-weight: 600;
+}
+.account {
+  max-width: 570px;
+  margin: 24px auto;
+}
+@media (max-width: 650px) {
+  .administration .numbers article {
+    padding: 13px;
+  }
+  .administration .numbers b {
+    font-size: 24px;
+  }
+  .admin-fields {
+    gap: 0;
+  }
+  .admin-fields .check {
+    margin: 8px 0 18px;
+  }
+  .administration .actions input[type="search"] {
+    width: 100%;
+  }
+  .shell > nav {
+    gap: 8px;
+  }
+  .shell > nav b {
+    flex-basis: 100%;
+  }
+}

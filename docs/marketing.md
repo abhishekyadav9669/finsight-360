@@ -1,0 +1,27 @@
+# Marketing analytics | local version 0.7
+
+## Demo walkthrough
+
+1. Run the installed demo and sign in as marketing@demo.invalid. Use the local launcher's sign-in instructions. Admin and analyst can also open Marketing. Manager sees approved Findings only.
+2. In Acquisition select 2026-01-01 through 2026-12-01, Search and Full 30 days only. Apply filters. Switch between daily and monthly active visitors. Download summary ZIP for the applied selection. Reset to see the full snapshot.
+3. In Complaints choose Vehicle and apply filters. Switch issue and product trends. Export the aggregate report.
+4. Compare fictional Examples A and C in Competitors. A and B use different units, so the UI blocks the comparison. Public research must use HTTPS, recorded dates and evidence. The demo neither retrieves sources nor verifies user-entered claims. Never include personal information. Research older than FIN_RESEARCH_DAYS (default 90 days) is marked stale. Changing a record increments its revision. Retirement keeps the record and prior revisions.
+5. Select Acquisition and expand Record a finding at the bottom. Complete the five research fields. A different admin opens Marketing, Findings and approves after review. A manager opens Findings to see the saved result, filter dates, source, maturity policy and funnel. The server computes and saves the metric and stages. It rejects a changed version or empty cohort.
+
+## Counting rules
+
+The existing scripts/generate_data.py simulator generates 10,000 sessions and 50,000 events. No visits to this local app are included. All dates use UTC and include both calendar endpoints. The DEMO-WEB snapshot ends on 1 December 2026.
+
+- Use the first visit in the range for each pseudonymous visitor, then filter on its source. All follow-up sessions for that visitor retain this attribution. New visitors first appeared during the selected range. Returning visitors had an earlier visit. The entire fixture therefore shows zero returning visitors by this definition.
+- Engagement uses events between entry and the selected end. An active visitor has at least one event. Daily and monthly counts are independently deduplicated, and the chart lists periods with activity. Devices count sessions. Valid session duration uses end minus start, falling back to the event span with at least two events. Missing durations stay outside mean and median.
+- The seven-stage funnel uses event key deduplication and timestamp order with sequence and event key as tie breakers. Later events may fall outside the selected dates, up to 30 days from entry and through the snapshot date. Skipped stages are flagged and ignored. Repeated stages do not advance a visitor. Rates use the preceding count, except overall which uses entrants. Missing denominators give blank rates. This visitor measure is separate from the session funnel in Q08.
+- A customer acquisition requires the first visit and first registration on record, in order, during that follow-up. Spend in INR assumes a uniform daily budget on the campaign dates. The maturity restriction ends eligible spend 30 days before the snapshot. CAC is estimated spend divided by these acquisitions. Campaign conversion is funded visitors divided by campaign entrants.
+- Full snapshot results are 5,512 visitors, 4,266 registrations in the funnel, 3,271 completed profiles, 1,258 starts, 968 submissions, 747 approvals and 564 disbursements. This is 10.23% overall. The in-period registration count of 4,795 includes visitors who registered more than 30 days after entry. Removing 113 incompletely observed entrants gives 551 disbursements from 5,399 entrants (10.21%).
+- Regenerate the educational complaint fixture with python -m scripts.complaints. Startup imports the versioned file data/fixtures/complaints.csv into finsight_research. The 360 synthetic records use controlled phrases. Import removes identifier-like tokens and keeps only distinct approved words. Mean binary TF-IDF for a term is df/N times (1 + ln((N+1)/(df+1))). The selected sample has N rows and df rows contain the word. The SQL table is grouped by month, product, issue and response. No raw narratives go to SQL or external services. This workflow is limited to the fixture and does not support arbitrary real complaint text.
+- Example A, B and C are invented records with placeholder .invalid addresses. Comparisons require matching product, country, unit, metric, evidence type and known rate basis. Differences in eligibility or fees can invalidate comparisons. There is no ranking or automated unit conversion.
+
+## Checks
+
+Run python -I scripts/check_offline.py in the project environment for backend tests. From frontend, run the installed Playwright CLI with test tests/marketing.spec.ts against the local app. Run python -m scripts.admin_browser_check for the isolated review and administrator journeys. This uses a temporary database. The test suite expects a local MongoDB server binary and Chrome.
+
+Python socket restrictions and process-local proxy settings reduce external requests. These do not provide operating-system isolation. In a new PowerShell 7 session you can dot-source scripts/local_only.ps1 before offline local QA. It sets process-wide proxy defaults for that shell so external web access in the session is disabled for clients respecting those settings. Close the shell when done. Do not use this setting to install dependencies.

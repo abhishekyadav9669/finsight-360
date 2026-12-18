@@ -1,0 +1,578 @@
+[
+  {
+    "test": "backend.tests.test_advanced.test_T24_cutoff",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_advanced.test_T24_edge_cases",
+    "status": "passed",
+    "workspace_seconds": 0.097,
+    "archive_seconds": 0.14
+  },
+  {
+    "test": "backend.tests.test_advanced.test_T25_backtest_no_future",
+    "status": "passed",
+    "workspace_seconds": 0.005,
+    "archive_seconds": 0.002
+  },
+  {
+    "test": "backend.tests.test_advanced.test_T26_truth_and_constant",
+    "status": "passed",
+    "workspace_seconds": 0.002,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_advanced.test_T21_T22_bank_schema_and_splits",
+    "status": "passed",
+    "workspace_seconds": 0.016,
+    "archive_seconds": 0.057
+  },
+  {
+    "test": "backend.tests.test_advanced.test_T22_bank_tamper",
+    "status": "passed",
+    "workspace_seconds": 0.099,
+    "archive_seconds": 0.087
+  },
+  {
+    "test": "backend.tests.test_cohorts.test_T14_distinct_period_and_all_history",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.002
+  },
+  {
+    "test": "backend.tests.test_cohorts.test_T14_restricted_breakdowns_and_maturity",
+    "status": "passed",
+    "workspace_seconds": 0.002,
+    "archive_seconds": 0.002
+  },
+  {
+    "test": "backend.tests.test_compose.test_deployment_roles_and_restart",
+    "status": "passed",
+    "workspace_seconds": 25.173,
+    "archive_seconds": 23.192
+  },
+  {
+    "test": "backend.tests.test_credit.test_T21_group_split_and_train_preprocessing",
+    "status": "passed",
+    "workspace_seconds": 0.341,
+    "archive_seconds": 0.408
+  },
+  {
+    "test": "backend.tests.test_credit.test_T22_artifact",
+    "status": "passed",
+    "workspace_seconds": 0.03,
+    "archive_seconds": 0.094
+  },
+  {
+    "test": "backend.tests.test_data.Tests.test_archive",
+    "status": "passed",
+    "workspace_seconds": 0.998,
+    "archive_seconds": 1.236
+  },
+  {
+    "test": "backend.tests.test_data.Tests.test_dirty_fixture",
+    "status": "passed",
+    "workspace_seconds": 0.006,
+    "archive_seconds": 0.006
+  },
+  {
+    "test": "backend.tests.test_data.Tests.test_ledger",
+    "status": "passed",
+    "workspace_seconds": 0.163,
+    "archive_seconds": 0.303
+  },
+  {
+    "test": "backend.tests.test_data.Tests.test_origin",
+    "status": "passed",
+    "workspace_seconds": 0.014,
+    "archive_seconds": 0.013
+  },
+  {
+    "test": "backend.tests.test_data.Tests.test_reproduce",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_data.Tests.test_rounding",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_data.Tests.test_spec",
+    "status": "passed",
+    "workspace_seconds": 0.002,
+    "archive_seconds": 0.039
+  },
+  {
+    "test": "backend.tests.test_data.Tests.test_unknown",
+    "status": "passed",
+    "workspace_seconds": 0.041,
+    "archive_seconds": 0.009
+  },
+  {
+    "test": "backend.tests.test_data.Tests.test_web",
+    "status": "passed",
+    "workspace_seconds": 0.194,
+    "archive_seconds": 0.247
+  },
+  {
+    "test": "backend.tests.test_finance.test_T12_partial_and_cutoff",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_finance.test_T11_T14_cohort",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.002
+  },
+  {
+    "test": "backend.tests.test_finance.test_T10_stats",
+    "status": "passed",
+    "workspace_seconds": 0.01,
+    "archive_seconds": 0.009
+  },
+  {
+    "test": "backend.tests.test_finance.test_T13_schedule[12000-0-12]",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_finance.test_T13_schedule[100000-12-12]",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_finance.test_T13_schedule[1-60-360]",
+    "status": "passed",
+    "workspace_seconds": 0.004,
+    "archive_seconds": 0.002
+  },
+  {
+    "test": "backend.tests.test_finance.test_T13_schedule[100000000-60-360]",
+    "status": "passed",
+    "workspace_seconds": 0.004,
+    "archive_seconds": 0.003
+  },
+  {
+    "test": "backend.tests.test_finance.test_T13_schedule[1-0-360]",
+    "status": "passed",
+    "workspace_seconds": 0.003,
+    "archive_seconds": 0.002
+  },
+  {
+    "test": "backend.tests.test_finance.test_T13_invalid[0-2-2]",
+    "status": "passed",
+    "workspace_seconds": 0.002,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_finance.test_T13_invalid[-1-12-1]",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_finance.test_T13_invalid[1-61-10]",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_finance.test_T13_invalid[1-0-2.3]",
+    "status": "passed",
+    "workspace_seconds": 0.0,
+    "archive_seconds": 0.0
+  },
+  {
+    "test": "backend.tests.test_finance.test_T13_invalid[1-0-361]",
+    "status": "passed",
+    "workspace_seconds": 0.0,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_finance.test_T13_invalid[NaN-0-1]",
+    "status": "passed",
+    "workspace_seconds": 0.0,
+    "archive_seconds": 0.0
+  },
+  {
+    "test": "backend.tests.test_finance.test_T12_month_end_movements_and_unobserved_vintage",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_integration.test_login_window_boundary",
+    "status": "passed",
+    "workspace_seconds": 15.855,
+    "archive_seconds": 17.529
+  },
+  {
+    "test": "backend.tests.test_integration.test_T01_repeat",
+    "status": "passed",
+    "workspace_seconds": 0.217,
+    "archive_seconds": 0.169
+  },
+  {
+    "test": "backend.tests.test_integration.test_T02_session",
+    "status": "passed",
+    "workspace_seconds": 0.554,
+    "archive_seconds": 0.495
+  },
+  {
+    "test": "backend.tests.test_integration.test_T03_permission[admin]",
+    "status": "passed",
+    "workspace_seconds": 0.198,
+    "archive_seconds": 0.159
+  },
+  {
+    "test": "backend.tests.test_integration.test_T03_permission[analyst]",
+    "status": "passed",
+    "workspace_seconds": 0.136,
+    "archive_seconds": 0.129
+  },
+  {
+    "test": "backend.tests.test_integration.test_T03_permission[risk]",
+    "status": "passed",
+    "workspace_seconds": 0.109,
+    "archive_seconds": 0.143
+  },
+  {
+    "test": "backend.tests.test_integration.test_T03_permission[manager]",
+    "status": "passed",
+    "workspace_seconds": 0.112,
+    "archive_seconds": 0.113
+  },
+  {
+    "test": "backend.tests.test_integration.test_T03_permission[marketing]",
+    "status": "passed",
+    "workspace_seconds": 0.127,
+    "archive_seconds": 0.157
+  },
+  {
+    "test": "backend.tests.test_integration.test_T03_permission[auditor]",
+    "status": "passed",
+    "workspace_seconds": 0.131,
+    "archive_seconds": 0.139
+  },
+  {
+    "test": "backend.tests.test_integration.test_T05_reject",
+    "status": "passed",
+    "workspace_seconds": 0.16,
+    "archive_seconds": 0.184
+  },
+  {
+    "test": "backend.tests.test_integration.test_formats",
+    "status": "passed",
+    "workspace_seconds": 0.028,
+    "archive_seconds": 0.023
+  },
+  {
+    "test": "backend.tests.test_integration.test_T04_T06_T07_T08_publish",
+    "status": "passed",
+    "workspace_seconds": 1.834,
+    "archive_seconds": 2.158
+  },
+  {
+    "test": "backend.tests.test_integration.test_job_recovery_and_export",
+    "status": "passed",
+    "workspace_seconds": 0.278,
+    "archive_seconds": 0.285
+  },
+  {
+    "test": "backend.tests.test_integration.test_T09_real_snapshot",
+    "status": "passed",
+    "workspace_seconds": 0.509,
+    "archive_seconds": 0.602
+  },
+  {
+    "test": "backend.tests.test_integration.test_T13_download",
+    "status": "passed",
+    "workspace_seconds": 0.153,
+    "archive_seconds": 0.169
+  },
+  {
+    "test": "backend.tests.test_integration.test_mapped_upload_and_small_cohort",
+    "status": "passed",
+    "workspace_seconds": 0.304,
+    "archive_seconds": 0.431
+  },
+  {
+    "test": "backend.tests.test_integration.test_T23_activation_validation_and_roles",
+    "status": "passed",
+    "workspace_seconds": 0.744,
+    "archive_seconds": 0.947
+  },
+  {
+    "test": "backend.tests.test_integration.test_T18_T19_exports",
+    "status": "passed",
+    "workspace_seconds": 1.185,
+    "archive_seconds": 1.425
+  },
+  {
+    "test": "backend.tests.test_integration.test_T17_sql_scope_exports_and_examples",
+    "status": "passed",
+    "workspace_seconds": 9.195,
+    "archive_seconds": 9.485
+  },
+  {
+    "test": "backend.tests.test_integration.test_T38_admin_access_and_audit",
+    "status": "passed",
+    "workspace_seconds": 1.815,
+    "archive_seconds": 1.802
+  },
+  {
+    "test": "backend.tests.test_integration.test_T38_admin_jobs_and_limits",
+    "status": "passed",
+    "workspace_seconds": 0.582,
+    "archive_seconds": 0.508
+  },
+  {
+    "test": "backend.tests.test_integration.test_T36_manager_evidence",
+    "status": "passed",
+    "workspace_seconds": 0.215,
+    "archive_seconds": 0.19
+  },
+  {
+    "test": "backend.tests.test_integration.test_T37_marketing_workflow",
+    "status": "passed",
+    "workspace_seconds": 2.469,
+    "archive_seconds": 2.412
+  },
+  {
+    "test": "backend.tests.test_integration.test_advanced_workflow",
+    "status": "passed",
+    "workspace_seconds": 1.796,
+    "archive_seconds": 2.265
+  },
+  {
+    "test": "backend.tests.test_integration.test_T27_T28_answer_scope",
+    "status": "passed",
+    "workspace_seconds": 2.939,
+    "archive_seconds": 3.407
+  },
+  {
+    "test": "backend.tests.test_integration.test_T31_reports",
+    "status": "passed",
+    "workspace_seconds": 1.863,
+    "archive_seconds": 2.158
+  },
+  {
+    "test": "backend.tests.test_integration.test_assistant_limit_and_empty",
+    "status": "passed",
+    "workspace_seconds": 0.609,
+    "archive_seconds": 0.613
+  },
+  {
+    "test": "backend.tests.test_integration.test_schedule_calendar",
+    "status": "passed",
+    "workspace_seconds": 0.01,
+    "archive_seconds": 0.006
+  },
+  {
+    "test": "backend.tests.test_integration.test_quality_cutoff",
+    "status": "passed",
+    "workspace_seconds": 0.002,
+    "archive_seconds": 0.003
+  },
+  {
+    "test": "backend.tests.test_integration.test_T14_authenticated_cohorts",
+    "status": "passed",
+    "workspace_seconds": 8.314,
+    "archive_seconds": 7.983
+  },
+  {
+    "test": "backend.tests.test_marketing.test_T15_T16_visitor_fixture",
+    "status": "passed",
+    "workspace_seconds": 0.002,
+    "archive_seconds": 0.005
+  },
+  {
+    "test": "backend.tests.test_marketing.test_T20_safe_vocabulary",
+    "status": "passed",
+    "workspace_seconds": 0.0,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_offline.test_offline_policy",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_offline.test_read_only_parser[DELETE FROM LoanFacts]",
+    "status": "passed",
+    "workspace_seconds": 0.024,
+    "archive_seconds": 0.018
+  },
+  {
+    "test": "backend.tests.test_offline.test_read_only_parser[SELECT * FROM LoanFacts; SELECT * FROM Aging]",
+    "status": "passed",
+    "workspace_seconds": 0.026,
+    "archive_seconds": 0.019
+  },
+  {
+    "test": "backend.tests.test_offline.test_read_only_parser[SELECT * FROM information_schema.tables]",
+    "status": "passed",
+    "workspace_seconds": 0.018,
+    "archive_seconds": 0.017
+  },
+  {
+    "test": "backend.tests.test_offline.test_read_only_parser[PRAGMA version]",
+    "status": "passed",
+    "workspace_seconds": 0.021,
+    "archive_seconds": 0.015
+  },
+  {
+    "test": "backend.tests.test_offline.test_read_only_parser[SELECT * FROM read_csv('anything')]",
+    "status": "passed",
+    "workspace_seconds": 0.018,
+    "archive_seconds": 0.017
+  },
+  {
+    "test": "backend.tests.test_offline.test_read_only_parser[SELECT * FROM unlisted]",
+    "status": "passed",
+    "workspace_seconds": 0.015,
+    "archive_seconds": 0.015
+  },
+  {
+    "test": "backend.tests.test_offline.test_read_only_parser[SELECT current_setting('threads') FROM Dates]",
+    "status": "passed",
+    "workspace_seconds": 0.019,
+    "archive_seconds": 0.015
+  },
+  {
+    "test": "backend.tests.test_offline.test_read_only_parser[SELECT * FROM LoanFacts CROSS JOIN Dates]",
+    "status": "passed",
+    "workspace_seconds": 0.02,
+    "archive_seconds": 0.014
+  },
+  {
+    "test": "backend.tests.test_offline.test_read_only_parser[WITH x AS (SELECT * FROM unlisted) SELECT * FROM x]",
+    "status": "passed",
+    "workspace_seconds": 0.02,
+    "archive_seconds": 0.015
+  },
+  {
+    "test": "backend.tests.test_offline.test_read_only_parser[SELECT * FROM Dates UNION SELECT * FROM Dates]",
+    "status": "passed",
+    "workspace_seconds": 0.015,
+    "archive_seconds": 0.015
+  },
+  {
+    "test": "backend.tests.test_offline.test_read_only_parser[SELECT * FROM Dates JOIN range(10) x ON true]",
+    "status": "passed",
+    "workspace_seconds": 0.014,
+    "archive_seconds": 0.016
+  },
+  {
+    "test": "backend.tests.test_operations.test_ready_requires_recent_worker_and_space",
+    "status": "passed",
+    "workspace_seconds": 0.036,
+    "archive_seconds": 0.025
+  },
+  {
+    "test": "backend.tests.test_operations.test_storage_and_database_failure",
+    "status": "passed",
+    "workspace_seconds": 0.005,
+    "archive_seconds": 0.003
+  },
+  {
+    "test": "backend.tests.test_operations.test_request_logs_use_route_templates",
+    "status": "passed",
+    "workspace_seconds": 0.015,
+    "archive_seconds": 0.009
+  },
+  {
+    "test": "backend.tests.test_recovery.test_recovery_key_and_frame_integrity",
+    "status": "passed",
+    "workspace_seconds": 0.068,
+    "archive_seconds": 0.03
+  },
+  {
+    "test": "backend.tests.test_recovery.test_recovery_rejects_unknown_paths[raw/../private.json]",
+    "status": "passed",
+    "workspace_seconds": 0.002,
+    "archive_seconds": 0.002
+  },
+  {
+    "test": "backend.tests.test_recovery.test_recovery_rejects_unknown_paths[raw/x.csv]",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_recovery.test_recovery_rejects_unknown_paths[models/unknown.py]",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_recovery.test_recovery_rejects_unknown_paths[/tmp/plaintext]",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_recovery.test_benchmark_counts_failed_responses",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_release.test_private_path_excluded[artifacts/local/raw/test.csv]",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_release.test_private_path_excluded[../file]",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_release.test_private_path_excluded[sample.fsb]",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_release.test_private_path_excluded[demo-logins.json]",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_release.test_private_path_excluded[data/raw/study.csv]",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_release.test_private_path_excluded[.env.production]",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.0
+  },
+  {
+    "test": "backend.tests.test_release.test_private_path_excluded[state/recovery.key]",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  },
+  {
+    "test": "backend.tests.test_release.test_release_inspects_text_and_models",
+    "status": "passed",
+    "workspace_seconds": 0.001,
+    "archive_seconds": 0.001
+  }
+]

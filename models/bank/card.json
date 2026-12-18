@@ -1,0 +1,841 @@
+{
+  "average_precision_ci": [
+    0.5583732181416196,
+    0.5956411075035333
+  ],
+  "dataset": "UCI-BM",
+  "excluded": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "contact",
+    "day",
+    "month",
+    "duration",
+    "campaign",
+    "y"
+  ],
+  "features": [
+    "balance",
+    "pdays",
+    "previous",
+    "default",
+    "housing",
+    "loan",
+    "poutcome"
+  ],
+  "limitations": [
+    "Historical Portuguese marketing data. No customer ID to verify repeat contacts.",
+    "Campaign composition and subscription rates vary over time.",
+    "Aggregate research only. No targeting, credit assessment or contact."
+  ],
+  "missing": {
+    "balance": 0,
+    "default": 0,
+    "housing": 0,
+    "loan": 0,
+    "pdays": 0,
+    "poutcome": 0,
+    "previous": 0
+  },
+  "models": {
+    "dummy": {
+      "parameters": {
+        "constant": null,
+        "random_state": null,
+        "strategy": "most_frequent"
+      },
+      "test": {
+        "accuracy": 0.5929299166409385,
+        "average_precision": 0.4070700833590614,
+        "brier": 0.4070700833590614,
+        "calibration": {
+          "estimated": [
+            0.0
+          ],
+          "observed": [
+            0.4070700833590614
+          ]
+        },
+        "f1": 0.0,
+        "matrix": [
+          [
+            3841,
+            0
+          ],
+          [
+            2637,
+            0
+          ]
+        ],
+        "positive": 2637,
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.5,
+        "support": 6478,
+        "threshold": 0.5
+      },
+      "tradeoff": [
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.5
+        }
+      ],
+      "validation": {
+        "accuracy": 0.8857264231096007,
+        "average_precision": 0.11427357689039933,
+        "brier": 0.11427357689039933,
+        "calibration": {
+          "estimated": [
+            0.0
+          ],
+          "observed": [
+            0.11427357689039933
+          ]
+        },
+        "f1": 0.0,
+        "matrix": [
+          [
+            6255,
+            0
+          ],
+          [
+            807,
+            0
+          ]
+        ],
+        "positive": 807,
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.5,
+        "support": 7062,
+        "threshold": 0.5
+      }
+    },
+    "forest": {
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 8,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 30,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 80,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 57,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "test": {
+        "accuracy": 0.49536894103118245,
+        "average_precision": 0.5333069672376991,
+        "brier": 0.3486396018092785,
+        "calibration": {
+          "estimated": [
+            0.03496636025202288,
+            0.045221685779144635,
+            0.05383929946675622,
+            0.061238244009919826,
+            0.06577545930151925,
+            0.07419532089818051,
+            0.08393124522839178,
+            0.08747428103277752,
+            0.09591121207922075,
+            0.11966353368173308
+          ],
+          "observed": [
+            0.2839506172839506,
+            0.23882896764252695,
+            0.29012345679012347,
+            0.34520123839009287,
+            0.4027777777777778,
+            0.43051359516616317,
+            0.44517833553500663,
+            0.45610687022900764,
+            0.5478395061728395,
+            0.6327160493827161
+          ]
+        },
+        "f1": 0.5854153455928979,
+        "matrix": [
+          [
+            901,
+            2940
+          ],
+          [
+            329,
+            2308
+          ]
+        ],
+        "positive": 2637,
+        "precision": 0.43978658536585363,
+        "recall": 0.8752370117557831,
+        "roc_auc": 0.634262957490075,
+        "support": 6478,
+        "threshold": 0.05
+      },
+      "tradeoff": [
+        {
+          "f1": 0.25737898465171194,
+          "precision": 0.15898483080513418,
+          "recall": 0.6753407682775713,
+          "threshold": 0.05
+        },
+        {
+          "f1": 0.12038014783526928,
+          "precision": 0.40714285714285714,
+          "recall": 0.07063197026022305,
+          "threshold": 0.1
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.15
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.2
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.25
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.3
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.35
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.4
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.45
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.5
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.55
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.6
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.65
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.7
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.75
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.8
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.85
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.9
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.95
+        }
+      ],
+      "validation": {
+        "accuracy": 0.5546587369017275,
+        "average_precision": 0.2480660880460882,
+        "brier": 0.1028270293785326,
+        "calibration": {
+          "estimated": [
+            0.03133334291590156,
+            0.03783233638575775,
+            0.04091463935890136,
+            0.042508842153496325,
+            0.0456332889208998,
+            0.05140346388837571,
+            0.0548502342342834,
+            0.06069761074912473,
+            0.06563894678500093,
+            0.09088498068492072
+          ],
+          "observed": [
+            0.07323943661971831,
+            0.06099290780141844,
+            0.08356940509915015,
+            0.07334273624823695,
+            0.06847360912981455,
+            0.08192090395480225,
+            0.08794326241134752,
+            0.09361702127659574,
+            0.1874125874125874,
+            0.333810888252149
+          ]
+        },
+        "f1": 0.25737898465171194,
+        "matrix": [
+          [
+            3372,
+            2883
+          ],
+          [
+            262,
+            545
+          ]
+        ],
+        "positive": 807,
+        "precision": 0.15898483080513418,
+        "recall": 0.6753407682775713,
+        "roc_auc": 0.666562957812189,
+        "support": 7062,
+        "threshold": 0.05
+      }
+    },
+    "logistic": {
+      "parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 57,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "test": {
+        "accuracy": 0.48687866625501697,
+        "average_precision": 0.5777292271877535,
+        "brier": 0.32859858816576987,
+        "calibration": {
+          "estimated": [
+            0.028554745552048413,
+            0.0448433377197781,
+            0.051970148464304554,
+            0.057418091817116795,
+            0.06777377720073366,
+            0.06938435190158285,
+            0.07095481149855984,
+            0.07728747606813785,
+            0.17319610689277531,
+            0.2395520152538142
+          ],
+          "observed": [
+            0.2777777777777778,
+            0.2978395061728395,
+            0.2345679012345679,
+            0.312210200927357,
+            0.3312788906009245,
+            0.401854714064915,
+            0.40030911901081917,
+            0.4243827160493827,
+            0.7052469135802469,
+            0.6851851851851852
+          ]
+        },
+        "f1": 0.5794534412955465,
+        "matrix": [
+          [
+            864,
+            2977
+          ],
+          [
+            347,
+            2290
+          ]
+        ],
+        "positive": 2637,
+        "precision": 0.43478260869565216,
+        "recall": 0.8684110731892302,
+        "roc_auc": 0.6620872120328763,
+        "support": 6478,
+        "threshold": 0.05
+      },
+      "tradeoff": [
+        {
+          "f1": 0.2497372293462266,
+          "precision": 0.15037974683544303,
+          "recall": 0.7360594795539034,
+          "threshold": 0.05
+        },
+        {
+          "f1": 0.13715455475946775,
+          "precision": 0.3941176470588235,
+          "recall": 0.08302354399008674,
+          "threshold": 0.1
+        },
+        {
+          "f1": 0.10572687224669604,
+          "precision": 0.4752475247524752,
+          "recall": 0.05947955390334572,
+          "threshold": 0.15
+        },
+        {
+          "f1": 0.07381776239907728,
+          "precision": 0.5333333333333333,
+          "recall": 0.03965303593556382,
+          "threshold": 0.2
+        },
+        {
+          "f1": 0.014687882496940025,
+          "precision": 0.6,
+          "recall": 0.007434944237918215,
+          "threshold": 0.25
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.3
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.35
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.4
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.45
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.5
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.55
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.6
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.65
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.7
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.75
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.8
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.85
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.9
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.95
+        }
+      ],
+      "validation": {
+        "accuracy": 0.494619088077032,
+        "average_precision": 0.2717553944813218,
+        "brier": 0.10228682524909531,
+        "calibration": {
+          "estimated": [
+            0.024195979344782535,
+            0.027785052166226495,
+            0.03244847499782322,
+            0.03975024686329297,
+            0.048559208580011774,
+            0.0514629671004846,
+            0.05184888971722133,
+            0.05276725337801604,
+            0.06110791177151995,
+            0.09797682287569123
+          ],
+          "observed": [
+            0.05374823196605375,
+            0.05240793201133145,
+            0.05807365439093484,
+            0.08640226628895184,
+            0.10714285714285714,
+            0.07469512195121951,
+            0.07203389830508475,
+            0.09659090909090909,
+            0.17988668555240794,
+            0.3592644978783593
+          ]
+        },
+        "f1": 0.2497372293462266,
+        "matrix": [
+          [
+            2899,
+            3356
+          ],
+          [
+            213,
+            594
+          ]
+        ],
+        "positive": 807,
+        "precision": 0.15037974683544303,
+        "recall": 0.7360594795539034,
+        "roc_auc": 0.6873855562390238,
+        "support": 7062,
+        "threshold": 0.05
+      }
+    },
+    "tree": {
+      "parameters": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 5,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 60,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 57,
+        "splitter": "best"
+      },
+      "test": {
+        "accuracy": 0.49181846248842237,
+        "average_precision": 0.43612428702848133,
+        "brier": 0.35788096775745154,
+        "calibration": {
+          "estimated": [
+            0.024115569266552173,
+            0.03919326215274787,
+            0.04632331155317849,
+            0.05220045034706858,
+            0.06287126854219711,
+            0.08299700047957106,
+            0.08435072142064363,
+            0.10332738588397294,
+            0.12439055089479101
+          ],
+          "observed": [
+            0.49207920792079207,
+            0.25595238095238093,
+            0.34291581108829566,
+            0.3219026548672566,
+            0.3990208078335373,
+            0.4315352697095436,
+            0.3448275862068966,
+            0.4788975021533161,
+            0.21212121212121213
+          ]
+        },
+        "f1": 0.5127294256956779,
+        "matrix": [
+          [
+            1454,
+            2387
+          ],
+          [
+            905,
+            1732
+          ]
+        ],
+        "positive": 2637,
+        "precision": 0.4204904102937606,
+        "recall": 0.6568069776260903,
+        "roc_auc": 0.5281657588024228,
+        "support": 6478,
+        "threshold": 0.05
+      },
+      "tradeoff": [
+        {
+          "f1": 0.2600060186578393,
+          "precision": 0.17170111287758347,
+          "recall": 0.5353159851301115,
+          "threshold": 0.05
+        },
+        {
+          "f1": 0.16279069767441862,
+          "precision": 0.29260450160771706,
+          "recall": 0.1127633209417596,
+          "threshold": 0.1
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.15
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.2
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.25
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.3
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.35
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.4
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.45
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.5
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.55
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.6
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.65
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.7
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.75
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.8
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.85
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.9
+        },
+        {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.95
+        }
+      ],
+      "validation": {
+        "accuracy": 0.651798357405834,
+        "average_precision": 0.17941195647790747,
+        "brier": 0.10412003376767107,
+        "calibration": {
+          "estimated": [
+            0.007430377943409441,
+            0.026246035615234257,
+            0.040063153739885865,
+            0.04776441945755989,
+            0.05499153976311393,
+            0.07124237334981237,
+            0.09765869166066028
+          ],
+          "observed": [
+            0.06227758007117438,
+            0.15463917525773196,
+            0.08422301304863583,
+            0.08166089965397924,
+            0.10644007155635063,
+            0.2359952324195471,
+            0.20572450805008943
+          ]
+        },
+        "f1": 0.2600060186578393,
+        "matrix": [
+          [
+            4171,
+            2084
+          ],
+          [
+            375,
+            432
+          ]
+        ],
+        "positive": 807,
+        "precision": 0.17170111287758347,
+        "recall": 0.5353159851301115,
+        "roc_auc": 0.6212405044985078,
+        "support": 7062,
+        "threshold": 0.05
+      }
+    }
+  },
+  "purpose": "Term deposit subscription before a campaign call",
+  "schema": 1,
+  "seed": 57,
+  "selected": "logistic",
+  "sha256": "a18221db6a36f1e53d9035a4c932713d4373797eb6866524d8202525a6584eb2",
+  "split": {
+    "test": {
+      "first_row": 38734,
+      "last_row": 45211,
+      "positive": 2637,
+      "rows": 6478,
+      "sha256": "174147071bfd914e054632c1ab10cb164819d155c61d1a004917423fd479dc15"
+    },
+    "train": {
+      "first_row": 1,
+      "last_row": 31671,
+      "positive": 1845,
+      "rows": 31671,
+      "sha256": "9489e1ab00d2afe3b807b113168657094cbf6dfaf7987e6c3aba9ee41e1a602f"
+    },
+    "validation": {
+      "first_row": 31672,
+      "last_row": 38733,
+      "positive": 807,
+      "rows": 7062,
+      "sha256": "82db21317b2f1de6c0479d0c59bb19f395a2e2e25bccdce447463165ebd2e5f8"
+    }
+  },
+  "table_sha256": "d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d",
+  "target": "y",
+  "trainer_sha256": "e76614399b586e3bbd9c3a5e38e70265da5f443f8df8851b2e17bad6b0aa19b1",
+  "versions": {
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "sklearn": "1.8.0"
+  }
+}

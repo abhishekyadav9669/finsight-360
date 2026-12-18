@@ -1,0 +1,32 @@
+id,feature,pdf_page,gate,planned_module,tests,status
+FR-01,Session and permissions,5,G4,backend/app/admin.py,T01 T02 T03 T38,partial
+FR-02,Dataset versions,7,G1,backend/app/intake.py,T04 T08,partial
+FR-03,Seeded generation,8,G1,scripts/generate_data.py,T01 T06 T12 T15,partial
+FR-04,Metrics and snapshots,12,G2,backend/app/portfolio.py,T09 T14,partial
+FR-05,Upload,13,G1,backend/app/intake.py,T04 T05,partial
+FR-06,Profile,13,G1,backend/app/intake.py,T06,partial
+FR-07,Clean and approve,13,G1,backend/app/intake.py,T07,partial
+FR-08,Atomic publish,13,G1,backend/app/intake.py,T08 T31,partial
+FR-09,EDA,14,G2,backend/app/explore.py,T10 T34,partial
+FR-10,Complaints,14,G5,backend/app/complaints.py,T20 T37,partial
+FR-11,Executive dashboard,15,G2,backend/app/portfolio.py,T09 T36,partial
+FR-12,Loan analytics,16,G2,backend/app/portfolio.py,T11,partial
+FR-13,Borrower analytics,16,G5,backend/app/cohorts.py,T14,tested-local
+FR-14,Lender analytics,16,G5,backend/app/cohorts.py,T14,tested-local
+FR-15,Repayments,17,G2,backend/app/portfolio.py,T12,partial
+FR-16,EMI schedule,18,G2,backend/app/emi.py,T13,partial
+FR-17,Credit risk,19,G3,backend/app/risk.py,T21 T22 T23 T35,partial
+FR-18,Segmentation,20,G6,backend/app/advanced.py,T24,tested-local
+FR-19,Forecasting,20,G6,backend/app/advanced.py,T25,tested-local
+FR-20,Anomalies,20,G6,backend/app/advanced.py,T26,tested-local
+FR-21,Bank marketing,20,G6,scripts/train_bank.py,T21 T22,tested-local
+FR-22,Web engagement,21,G5,backend/app/marketing.py,T15 T37,partial
+FR-23,Conversion and CAC,21,G5,backend/app/marketing.py,T15 T16,partial
+FR-24,Competitors,22,G5,backend/app/evidence.py,T20,partial
+FR-25,Insights,22,G5,backend/app/evidence.py,T36 T37,partial
+FR-26,Read-only SQL,23,G3,sql,T17,partial
+FR-27,Excel,23,G3,backend/app/reporting.py,T18,partial
+FR-28,Power BI,24,G3,powerbi/README.md,T19,partial
+FR-29,Scheduled reports,24,G5,backend/app/report_jobs.py,T18 T31 T34,partial
+FR-30,AI analyst,25,G6,backend/app/assistant.py,T27 T28,partial
+FR-31,Navigation,26,G5,frontend/src,T34 T35 T36 T37 T38 T39,partial

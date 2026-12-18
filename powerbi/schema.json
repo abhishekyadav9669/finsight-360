@@ -1,0 +1,87 @@
+{
+  "Metadata": [
+    "snapshot",
+    "start_date",
+    "end_date",
+    "source_as_of",
+    "refreshed",
+    "currency",
+    "region",
+    "category",
+    "lender"
+  ],
+  "Funnel": [
+    "position",
+    "stage",
+    "sessions"
+  ],
+  "KPIs": [
+    "id",
+    "measure",
+    "value",
+    "unit",
+    "numerator",
+    "denominator",
+    "definition"
+  ],
+  "Repayments": [
+    "month",
+    "scheduled_INR",
+    "collected_INR"
+  ],
+  "Vintage": [
+    "cohort",
+    "loans",
+    "age_months",
+    "rate_pct"
+  ],
+  "Dates": [
+    "day",
+    "month"
+  ],
+  "Products": [
+    "category"
+  ],
+  "Lenders": [
+    "lender"
+  ],
+  "Regions": [
+    "region"
+  ],
+  "LoanFacts": [
+    "issued",
+    "category",
+    "region",
+    "lender",
+    "principal",
+    "tenure_months"
+  ],
+  "Applications": [
+    "submitted",
+    "category",
+    "region",
+    "applications",
+    "approved",
+    "decided"
+  ],
+  "Installments": [
+    "due",
+    "category",
+    "region",
+    "lender",
+    "scheduled_INR",
+    "collected_INR"
+  ],
+  "Aging": [
+    "as_of",
+    "band",
+    "loans",
+    "active",
+    "overdue_INR",
+    "principal_INR"
+  ],
+  "Quality": [
+    "check_name",
+    "count"
+  ]
+}

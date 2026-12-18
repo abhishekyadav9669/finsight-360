@@ -1,0 +1,93 @@
+.sql-grid {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.sql-grid .relations {
+  padding: 18px;
+}
+.relations-list {
+  max-height: 590px;
+  overflow: auto;
+  padding-right: 5px;
+}
+.relations-list details {
+  padding: 10px 0;
+  margin: 0;
+  font-size: 14px;
+}
+.relations-list summary span {
+  float: right;
+  font-size: 13px;
+}
+.relations-list p {
+  overflow-wrap: anywhere;
+}
+.sql-main textarea {
+  box-sizing: border-box;
+  resize: vertical;
+  width: 100%;
+  padding: 20px 18px;
+  background: #103347;
+  color: #e6f9fa;
+  border: 0;
+  border-radius: 12px;
+  margin: 14px 0;
+  min-height: 182px;
+  line-height: 1.65;
+  font-family: Consolas, monospace;
+  font-size: 15px;
+}
+.sql-main select {
+  width: min(100%, 235px);
+  background: white;
+  border: 1px solid #b9cdd8;
+  border-radius: 9px;
+  font: inherit;
+  padding: 10px;
+  color: #103347;
+}
+.sql-main .actions input {
+  flex: 1;
+  min-width: 145px;
+  margin: 0;
+}
+.sql-main span,
+.sql-main p {
+  font-size: 14px;
+}
+.sql-main .save-query {
+  padding: 12px 0 18px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #dce6ec;
+}
+.sql-main [role="status"] {
+  color: #08695c;
+}
+.sql-main [role="alert"] {
+  color: #932f21;
+}
+.sql-main td,
+.sql-main th {
+  max-width: 380px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 770px) {
+  .sql-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .sql-main {
+    grid-row: 1;
+  }
+  .relations-list {
+    max-height: 350px;
+  }
+  .sql-main textarea {
+    font-size: 14px;
+    padding: 12px;
+    min-height: 215px;
+  }
+}
