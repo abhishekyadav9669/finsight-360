@@ -406,6 +406,29 @@ function Intake({ user }: { user: User }) {
   );
 }
 
+function LoginPassword() {
+  const [visible, setVisible] = useState(false);
+  const action = visible ? "Hide password" : "Show password";
+  return (
+    <div>
+      <label htmlFor="login-password">Password</label>
+      <div className="login-password-field">
+        <input id="login-password" required name="password"
+          type={visible ? "text" : "password"} autoComplete="current-password" />
+        <button type="button" aria-label={action} title={action}
+          onClick={() => setVisible(!visible)}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+            <circle cx="12" cy="12" r="3" />
+            {visible && <path d="m3 3 18 18" />}
+          </svg>
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function Workspace({ research }: { research: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
 
@@ -593,15 +616,7 @@ export default function Workspace({ research }: { research: ReactNode }) {
                 defaultValue="analyst@gmail.com"
               />
             </label>
-            <label>
-              Password
-              <input
-                required
-                name="password"
-                type="password"
-                autoComplete="current-password"
-              />
-            </label>
+            <LoginPassword />
             <button disabled={pending}>
               {pending ? "Checking…" : "Open workspace →"}
             </button>

@@ -29,3 +29,12 @@ input:not([type=checkbox]){display:block;border-radius:8px;border:1px solid #bac
   outline-offset: 3px;
   box-shadow: 0 0 0 3px white;
 }
+
+.login-password-field { position: relative; }
+.login-password-field input { width: 100%; box-sizing: border-box; padding-right: 48px; }
+.login-password-field input::-ms-reveal { display: none; }
+.login .login-password-field button {
+  position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 36px; margin: 0; padding: 0; display: grid; place-items: center;
+  color: #285851; background: transparent; border: 0; border-radius: 6px;
+}

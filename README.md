@@ -1,6 +1,64 @@
 # FinSight 360
 
-A local financial analytics demo with a synthetic Indian portfolio and separate UCI research summaries. Development checkpoint 0.16, 17 December 2026.
+FinSight 360 is a runnable financial analytics project. An analyst can investigate a synthetic Indian loan portfolio, review a payment file, check which records were rejected, and generate a report. A manager can inspect aggregate results. Separate research screens demonstrate models trained on public UCI data.
+
+## Run on your laptop
+
+You need Docker with the Compose plugin, a running Linux container engine, and an internet connection for the first build. Docker Desktop users on Windows should start Docker Desktop and wait for the engine to be ready. The container setup supplies MongoDB, Node and Python. The demo works without an AI API key.
+
+1. On GitHub choose **Code → Download ZIP** and extract it. Alternatively, use `git clone https://github.com/abhishekyadav9669/finsight-360.git`.
+2. Open a terminal in the extracted or cloned directory **containing `compose.yaml`**. On Windows, open that folder in File Explorer, type `powershell` into its address bar and press Enter.
+3. Run these commands one at a time. Wait for each command to finish.
+
+```sh
+docker compose version
+docker compose config --quiet
+docker compose up --build -d --wait
+docker compose run --rm --no-deps seed
+docker compose ps
+```
+
+4. Display the generated demo sign-ins in your own terminal.
+
+```sh
+docker compose run --rm --no-deps seed python -m scripts.container_runtime credentials
+```
+
+5. Open **http://127.0.0.1:3000/** on the same computer. Choose **analyst@gmail.com** and use the password generated for that account. Start with the full portfolio and check for **1,200 loans**. Open **Reports**, request an executive overview PDF, wait for it to become ready, and download it.
+
+**Restart later:** Run `docker compose down` to stop the app. From the same folder, run `docker compose up -d --wait` to reopen it with its saved data.
+
+| If you see this | What to do |
+|---|---|
+| Docker cannot connect to the daemon | Start the Linux container engine and retry after `docker info` succeeds. |
+| Compose cannot find its configuration | Open the folder containing `compose.yaml` and rerun the command. |
+| Port 3000 is already in use | In PowerShell run `$env:FINSIGHT_PORT="3001"` before starting Compose. In macOS/Linux shells use `export FINSIGHT_PORT=3001`. Open http://127.0.0.1:3001/ instead. |
+| Login fails on first setup | Wait for the seed command to finish and use the credentials from this installation. |
+| Page is unavailable | Check `docker compose ps` and `docker compose logs --tail 60 api worker frontend`. See the [Compose guide](docs/compose.md). |
+
+## Screenshot tour
+
+**Portfolio.** Start here to see how much was disbursed and collected. Change the date range, then open Loans to group the results by region, lender, interest rate or tenure.
+
+![FinSight portfolio dashboard](docs/portfolio.png)
+
+**SQL workspace.** Analysts can run read-only queries on a snapshot and download the result as CSV. Use a saved example to compare a query result with a dashboard measure.
+
+![FinSight SQL workspace](docs/sql.png)
+
+**Credit research.** Inspect the results of the public-data credit study. The synthetic portfolio powers the operational dashboard. The research data and models have their own provenance and evaluation.
+
+![FinSight credit research](docs/credit.png)
+
+**Administration.** Use the admin account to inspect jobs and access controls. The auditor account provides a separate view for reviewing evidence.
+
+![FinSight administration screen](docs/admin.png)
+
+## How the application works
+
+The browser runs a React and TypeScript frontend. FastAPI checks the user's session and permissions, then reads the selected MongoDB snapshot. A background worker processes uploaded files and report requests. For an import, the analyst checks the proposed cleaning rules, downloads the rejected record numbers and reasons, and approves publication. Published imports appear under **Explore data**. Portfolio reports continue to use the seeded loan data.
+
+For a technical review, see the [architecture and data model](docs/architecture.md), [API guide](docs/API.md), [data sources](docs/Data_sources.md), [requirement tracker](docs/requirements.md), and [automated verification runs](https://github.com/abhishekyadav9669/finsight-360/actions/workflows/verify.yml).
 
 ## Three-minute demo for reviewers
 
