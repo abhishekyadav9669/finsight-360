@@ -21,6 +21,8 @@ from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
 FIELDS = "external_id customer_id date amount source event_key".split()
+RECEIPT_FIELDS = "receipt_id customer_id payment_date amount channel".split()
+CONTRACTS = {"transaction-v1": FIELDS, "receipt-v1": RECEIPT_FIELDS}
 MAXIMUM = 50 * 1024 * 1024
 PROGRESS_ROWS = 10_000
 
@@ -95,19 +97,20 @@ def parse(raw, ext, mapping=None):
     return list(iter_rows(io.BytesIO(raw), ext, mapping))
 
 
-def iter_rows(stream, ext, mapping=None):
-    names = FIELDS if mapping is None else mapping
+def iter_rows(stream, ext, mapping=None, contract="transaction-v1"):
+    fields = CONTRACTS[contract]
+    names = fields if mapping is None else mapping
     if (
         not isinstance(names, list)
-        or len(names) != len(FIELDS)
+        or len(names) != len(fields)
         or any(
             not isinstance(x, str)
             or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_ .-]{0,63}", x)
             for x in names
         )
-        or len(set(names)) != len(FIELDS)
+        or len(set(names)) != len(fields)
     ):
-        raise ValueError("Expected six unique source names")
+        raise ValueError("Expected unique source names for the selected contract")
 
     with ExitStack() as stack:
         if ext in (".csv", ".json"):
@@ -138,7 +141,7 @@ def iter_rows(stream, ext, mapping=None):
             if len(book.sheetnames) != 1 or len(book.worksheets) != 1:
                 raise ValueError("Invalid worksheet layout")
             sheet = book.worksheets[0]
-            if sheet.max_column not in (None, len(FIELDS)):
+            if sheet.max_column not in (None, len(fields)):
                 raise ValueError("Invalid worksheet width")
             sheet.reset_dimensions()
 
@@ -157,7 +160,7 @@ def iter_rows(stream, ext, mapping=None):
         order = [header.index(k) for k in names]
         count = 0
         for count, record in enumerate(rows, 1):
-            if len(record) != len(FIELDS) or count > 1_000_000:
+            if len(record) != len(fields) or count > 1_000_000:
                 raise ValueError("Invalid record count or width")
             if any(isinstance(v, (list, dict, bool)) for v in record):
                 raise ValueError("Unexpected value")
@@ -177,7 +180,10 @@ def iter_rows(stream, ext, mapping=None):
                 ):
                     raise ValueError("Unsafe cell")
                 v.encode("utf8")
-            yield dict(zip(FIELDS, [values[i] for i in order]))
+            record = dict(zip(FIELDS, [values[i] for i in order]))
+            if contract == "receipt-v1":
+                record["event_key"] = record["external_id"]
+            yield record
         if not count:
             raise ValueError("No data")
 
@@ -357,7 +363,19 @@ def analyze(
         return result, sample
 
 
-def ingest(client, storage, owner, filename, raw, mapping=None, *, limit=MAXIMUM):
+def ingest(
+    client,
+    storage,
+    owner,
+    filename,
+    raw,
+    mapping=None,
+    *,
+    limit=MAXIMUM,
+    contract="transaction-v1",
+):
+    if contract not in CONTRACTS:
+        raise HTTPException(422, "Unknown dataset type")
     if (
         not re.fullmatch(r"[a-zA-Z0-9_-][a-zA-Z0-9_ .-]{0,110}", filename)
         or ".." in filename
@@ -381,12 +399,12 @@ def ingest(client, storage, owner, filename, raw, mapping=None, *, limit=MAXIMUM
                 out.write(chunk)
         try:
             with temporary.open("rb") as fp:
-                for _ in iter_rows(fp, ext, mapping):
+                for _ in iter_rows(fp, ext, mapping, contract):
                     pass
         except Exception as e:
             raise HTTPException(
                 422,
-                "Expected transaction CSV, JSON or XLSX with six approved fields. Check headers, row widths and unsafe cells.",
+                "Expected CSV, JSON or XLSX using the selected dataset fields. Check headers, row widths and unsafe cells.",
             ) from e
         digest = checksum.hexdigest()
         path = storage / (digest + ext)
@@ -399,8 +417,8 @@ def ingest(client, storage, owner, filename, raw, mapping=None, *, limit=MAXIMUM
     finally:
         temporary.unlink(missing_ok=True)
     db = client.finsight_app
-    schema = "transaction-v1"
-    if mapping and mapping != FIELDS:
+    schema = contract
+    if mapping and mapping != CONTRACTS[contract]:
         schema += ":" + hashlib.sha256(json.dumps(mapping).encode()).hexdigest()
     filter_ = {"owner": owner, "schema": schema, "sha256": digest}
     version, job = uid(), uid()
@@ -411,7 +429,8 @@ def ingest(client, storage, owner, filename, raw, mapping=None, *, limit=MAXIMUM
                     _id=version,
                     **filter_,
                     ext=ext,
-                    mapping=mapping or FIELDS,
+                    mapping=mapping or CONTRACTS[contract],
+                    contract=contract,
                     state="queued",
                     created=now(),
                     job=job,
@@ -466,7 +485,14 @@ def scan(
             result["portfolio"] = snapshot
             publish_rows(result, records)
 
-        with closing(iter_rows(fp, version["ext"], version.get("mapping"))) as rows:
+        with closing(
+            iter_rows(
+                fp,
+                version["ext"],
+                version.get("mapping"),
+                version.get("contract", "transaction-v1"),
+            )
+        ) as rows:
             result, sample = analyze(
                 rows,
                 customers,

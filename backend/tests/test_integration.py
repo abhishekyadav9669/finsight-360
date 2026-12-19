@@ -1779,3 +1779,32 @@ def test_quarantine_download_full_review_and_owner(env):
     assert list(csv.DictReader(io.StringIO(report.text))) == [
         {"record": str(i), "rule": "negative"} for i in range(1, 126)
     ]
+
+
+def test_payment_receipts_contract(env):
+    web = sign(env)
+    route = URL + "/datasets/import"
+    sample = (ROOT / "frontend/public/receipts.csv").read_bytes()
+
+    def send(contract):
+        return web.post(
+            route, files={"file": ("receipts.csv", sample)}, data={"contract": contract}
+        )
+
+    assert send("transaction-v1").status_code == 422
+    job = send("receipt-v1").raise_for_status().json()["data"]
+    assert send("receipt-v1").json()["data"]["version"] == job["version"]
+    assert work_once(env[1], app.state.storage)
+    plan = (
+        web.post(URL + "/versions/" + job["version"] + "/recipes")
+        .raise_for_status()
+        .json()["data"]
+    )
+    assert plan["profile"]["accepted"] == 2
+    url = URL + "/recipes/" + plan["recipe"]
+    web.post(url + "/approve").raise_for_status()
+    web.post(url + "/publish").raise_for_status()
+    records = env[1].finsight_analytics.records.find({"version": plan["recipe"]})
+    assert sorted(
+        (r["external_id"], str(r["amount"]), r["event_key"]) for r in records
+    ) == [("R001", "140.00", "R001"), ("R002", "60.00", "R002")]

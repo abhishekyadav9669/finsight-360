@@ -29,6 +29,7 @@
 !frontend/src/**
 !frontend/public/
 !frontend/public/sample.csv
+!frontend/public/receipts.csv
 !deploy/
 !deploy/nginx.conf
 

@@ -64,3 +64,31 @@ def test_only_well_formed_locale_values_normalized():
     assert saved[0]["date"] == "2024-02-01" and saved[0][
         "amount"
     ].to_decimal() == Decimal("1234567.89")
+
+
+@pytest.mark.parametrize("ext", [".json", ".xlsx"])
+def test_receipt_mapping_preserves_id_and_customer(ext):
+    from openpyxl import Workbook
+
+    mapping = ["receipt", "client", "day", "total", "channel"]
+    row = dict(zip(reversed(mapping), ["branch", "12.25", "2026-01-01", "C0", "R1"]))
+    if ext == ".json":
+        stream = io.BytesIO(json.dumps([row]).encode())
+    else:
+        book = Workbook()
+        book.active.append(list(row))
+        book.active.append(list(row.values()))
+        stream = io.BytesIO()
+        book.save(stream)
+        book.close()
+        stream.seek(0)
+    assert list(iter_rows(stream, ext, mapping, "receipt-v1")) == [
+        dict(
+            external_id="R1",
+            customer_id="C0",
+            date="2026-01-01",
+            amount="12.25",
+            source="branch",
+            event_key="R1",
+        )
+    ]

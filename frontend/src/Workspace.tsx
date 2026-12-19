@@ -29,6 +29,7 @@ type Version = {
   job: string;
   issue_file?: string;
   state: string;
+  contract?: string;
   job_status?: "running";
   rows_checked?: number;
   profile?: Profile;
@@ -106,6 +107,8 @@ function Intake({ user }: { user: User }) {
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
   const [dayFirst, setDayFirst] = useState(false);
+  const [contract, setContract] = useState("transaction-v1");
+  const receipt = contract === "receipt-v1";
   const [grouped, setGrouped] = useState(false);
   const [standard, setStandard] = useState(true);
   const headers = { "X-CSRF-Token": user.csrf };
@@ -187,6 +190,12 @@ function Intake({ user }: { user: User }) {
       <h2>Transaction review</h2>
       <article>
         <form className="upload" onSubmit={upload}>
+          <label>Dataset type
+            <select name="contract" value={contract} onChange={e => setContract(e.target.value)}>
+              <option value="transaction-v1">Transactions</option>
+              <option value="receipt-v1">Customer payment receipts</option>
+            </select>
+          </label>
           <label>
             Choose a CSV, JSON or XLSX file
             <input required type="file" accept=".csv,.xlsx,.json" name="file" />
@@ -194,16 +203,16 @@ function Intake({ user }: { user: User }) {
           <details style={{ width: "100%" }}>
             <summary>Map custom column names</summary>
             <label>
-              Source names for transaction ID, customer ID, date, amount, source
-              and event key
+              {receipt ? "Source names for receipt ID, customer ID, payment date, amount and channel" : "Source names for transaction ID, customer ID, date, amount, source and event key"}
               <input
-                name="mapping"
+                key={contract}
+                  name="mapping"
                 maxLength={400}
-                placeholder="txn_id,client,day,value,channel,key"
+                placeholder={receipt ? "receipt,client,day,value,channel" : "txn_id,client,day,value,channel,key"}
               />
             </label>
             <p>
-              Enter all six names in this order, separated by commas. File
+              Enter all {receipt ? "five" : "six"} names in this order, separated by commas. File
               columns can appear in any order. Leave blank for the sample names.
             </p>
           </details>
@@ -213,11 +222,11 @@ function Intake({ user }: { user: User }) {
         </form>
         <details>
           <summary>Required fields and sample</summary>
-          <code>external_id,customer_id,date,amount,source,event_key</code>
+          <code>{receipt ? "receipt_id,customer_id,payment_date,amount,channel" : "external_id,customer_id,date,amount,source,event_key"}</code>
           <p>
-            Use synthetic data only. The sample has seven deliberate issues.
+            Use synthetic data only. {receipt ? "Each receipt ID identifies one payment. Receipts appear in reviewed transaction analytics after publication." : "The sample has seven deliberate issues."}
           </p>
-          <a download href="/sample.csv">
+          <a download href={receipt ? "/receipts.csv" : "/sample.csv"}>
             Download sample CSV
           </a>
         </details>
@@ -329,7 +338,7 @@ function Intake({ user }: { user: User }) {
           <div style={{ minWidth: 0 }}>
             <small>
               {(v.job_status || v.state).toUpperCase()} ·{" "}
-              {v.sha256.slice(0, 10)}
+              {v.sha256.slice(0, 10)} · {v.contract === "receipt-v1" ? "Receipts" : "Transactions"}
             </small>
             <div>{new Date(v.created).toLocaleString()}</div>
             {v.job_status === "running" && (

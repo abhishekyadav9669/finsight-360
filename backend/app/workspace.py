@@ -263,6 +263,7 @@ def upload(
     file: UploadFile,
     request: Request,
     mapping: str = Form("", max_length=400),
+    contract: str = Form("transaction-v1", max_length=32),
     c=Depends(client),
     email=Depends(analyst),
 ):
@@ -278,6 +279,7 @@ def upload(
             file.file,
             [n.strip() for n in mapping.split(",")] if mapping.strip() else None,
             limit=limit,
+            contract=contract,
         )
     )
 
