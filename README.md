@@ -2,6 +2,10 @@
 
 FinSight 360 is a runnable financial analytics project. An analyst can investigate a synthetic Indian loan portfolio, review a payment file, check which records were rejected, and generate a report. A manager can inspect aggregate results. Separate research screens demonstrate models trained on public UCI data.
 
+**[Explore the complete visual walkthrough — 37 screenshots across six roles](docs/gallery/README.md)**
+
+Jump to [loan analytics](docs/gallery/README.md#start-and-portfolio), [imports and cleaning](docs/gallery/README.md#import-and-explore), [research and ML](docs/gallery/README.md#research-and-machine-learning), [SQL, Assistant and reports](docs/gallery/README.md#sql-assistant-and-reports), [management and marketing](docs/gallery/README.md#manager-and-marketing), or [admin and audit](docs/gallery/README.md#administration-and-audit).
+
 ## Run on your laptop
 
 You need Docker with the Compose plugin, a running Linux container engine, and an internet connection for the first build. Docker Desktop users on Windows should start Docker Desktop and wait for the engine to be ready. The container setup supplies MongoDB, Node and Python. The demo works without an AI API key.
